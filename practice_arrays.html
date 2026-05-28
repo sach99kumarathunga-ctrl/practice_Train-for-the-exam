@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arrays & Data Structures — IGCSE CS Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050a0f;--surface:#0b1118;--card:#0e1520;--card2:#121c28;--border:#1a2a3a;--border2:#1f3348;--text:#d4e8f5;--muted:#5a7a99;--mono:'JetBrains Mono',monospace;--sans:'DM Sans',sans-serif;--ac:#aa88ff;--green:#00ff88;--amber:#ffb800;--red:#ff4466;--purple:#aa88ff;--cyan:#00d4ff;--code-bg:#060d14;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;padding-bottom:80px}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 28px;border-bottom:1px solid var(--border);background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100}
+.nav-back{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--cyan);text-decoration:none;text-transform:uppercase}
+.nav-tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1px}
+header{padding:44px 40px 32px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--surface) 0%,var(--bg) 100%);position:relative;overflow:hidden;border-top:3px solid var(--ac)}
+header::after{content:'PRACTICE';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:80px;font-weight:700;opacity:0.03;color:#fff;pointer-events:none}
+.h-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+header h1{font-family:var(--mono);font-size:clamp(20px,3.5vw,32px);font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px}
+header p{font-size:14px;color:var(--muted);max-width:600px;line-height:1.6;margin-bottom:16px}
+.header-pills{display:flex;gap:8px;flex-wrap:wrap}
+.hpill{font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:20px;letter-spacing:1px}
+.container{max-width:900px;margin:0 auto;padding:0 24px}
+.section-sep{margin:48px 0 20px;display:flex;align-items:center;gap:16px}
+.section-sep h2{font-family:var(--mono);font-size:12px;letter-spacing:3px;text-transform:uppercase;white-space:nowrap;color:var(--ac)}
+.section-sep::after{content:'';flex:1;height:1px;background:var(--border)}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:22px;overflow:hidden;transition:border-color 0.2s}
+.qcard:hover{border-color:var(--border2)}
+.qcard-top{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.qnum{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;white-space:nowrap;margin-top:2px;background:var(--ac);color:#000}
+.qtitle{font-size:15px;font-weight:600;color:#fff;line-height:1.4;flex:1}
+.marks{margin-left:auto;font-family:var(--mono);font-size:11px;white-space:nowrap;padding:3px 10px;border-radius:20px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:var(--cyan)}
+.qbody{padding:20px 22px}
+.qbody p{font-size:14px;color:var(--text);line-height:1.75;margin-bottom:10px}
+.qbody ul,.qbody ol{padding-left:22px;margin-bottom:12px}
+.qbody li{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:4px}
+.qbody strong{color:#fff;font-weight:600}
+.code-block{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.7;margin:12px 0;overflow-x:auto;white-space:pre}
+.trace-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+.trace-table th{background:var(--surface);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:1px;padding:8px 12px;border:1px solid var(--border);text-align:left}
+.trace-table td{padding:7px 12px;border:1px solid var(--border);font-family:var(--mono);font-size:13px;color:var(--text)}
+.trace-table td.blank{background:rgba(0,212,255,0.04);border:1px dashed var(--border2);min-width:80px}
+.note{background:rgba(255,184,0,0.06);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:12px 16px;margin:12px 0;font-size:13px;color:var(--text);line-height:1.6}
+.toggle-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;margin-right:10px;padding:8px 16px;border-radius:6px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:1px;cursor:pointer;transition:all 0.2s;text-transform:uppercase}
+.toggle-btn:hover{border-color:var(--ac);color:var(--ac)}
+.toggle-btn.ms-btn{border-color:var(--green);color:var(--green)}
+.answer-block{display:none;margin-top:16px;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;animation:fadeIn 0.3s ease}
+.answer-block.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.ans-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-bottom:10px}
+.ans-code{font-family:var(--mono);font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto}
+.ms-row{display:flex;align-items:baseline;gap:10px;margin-bottom:7px;font-size:13px}
+.ms-check{color:var(--green);font-family:var(--mono);flex-shrink:0}
+.ms-text{color:var(--text);line-height:1.5}
+.ms-pts{color:var(--muted);font-family:var(--mono);font-size:11px;flex-shrink:0;margin-left:auto}
+.ms-label{font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;padding-top:12px;border-top:1px solid var(--border)}
+.ck{color:#00ff88}.ky{color:#ff9a3c}.kw{color:#61afef}.ks{color:#98c379}.kn{color:#e06c75}.km{color:#d19a66}
+@media(max-width:680px){header{padding:32px 20px 24px}.container{padding:0 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="nav-back" href="index.html">&#8592; IGCSE CS Hub</a>
+  <span class="nav-tag">PRACTICE QUESTIONS &mdash; EDEXCEL</span>
+</nav>
+<header>
+  <div class="h-eyebrow">Module 03 — Practice Questions</div>
+  <h1>Arrays &amp; Data Structures — Practice Set</h1>
+  <p>1D arrays, 2D arrays, stack and queue operations — exam-style questions at IGCSE Edexcel standard with trace tables and written answers.</p>
+  <div class="header-pills"><span class="hpill" style="background:rgba(170,136,255,0.1);border:1px solid rgba(170,136,255,0.3);color:#aa88ff;">Arrays</span><span class="hpill" style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);color:#00d4ff;">Stack / Queue</span><span class="hpill" style="background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.3);color:#ffb800;">10 Questions</span></div>
+</header>
+<div class="container"><div class="section-sep"><h2>Section A — 1D Arrays</h2></div><div class="qcard"><div class="qcard-top"><div class="qnum" style="background:#aa88ff;color:#000;">Q01</div><div class="qtitle">Temperature Array Analysis</div><div class="marks">6 marks</div></div><div class="qbody"><p>An array called <code>temps</code> stores 7 daily temperatures (floats).</p>
+<p>Write a program that:</p>
+<ol><li>Inputs 7 values from the user into the array</li>
+<li>Outputs the <strong>highest</strong> and <strong>lowest</strong> temperature</li>
+<li>Outputs the <strong>average</strong> temperature to 2 decimal places</li>
+<li>Counts and outputs how many days were <strong>above average</strong></li></ol><button class="toggle-btn ms-btn" onclick="toggle(this,'d31')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="d31"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="ky">temps</span> = []
+<span class="kw">for</span> i <span class="kw">in</span> range(<span class="km">7</span>):
+    t = float(input(<span class="ks">"Day "</span> + str(i+<span class="km">1</span>) + <span class="ks">": "</span>))
+    temps.append(t)
+highest = temps[<span class="km">0</span>]
+lowest = temps[<span class="km">0</span>]
+total = <span class="km">0.0</span>
+<span class="kw">for</span> t <span class="kw">in</span> temps:
+    <span class="kw">if</span> t > highest: highest = t
+    <span class="kw">if</span> t < lowest: lowest = t
+    total = total + t
+avg = total / <span class="km">7</span>
+above = <span class="km">0</span>
+<span class="kw">for</span> t <span class="kw">in</span> temps:
+    <span class="kw">if</span> t > avg: above = above + <span class="km">1</span>
+<span class="kw">print</span>(<span class="ks">"Highest:"</span>, highest, <span class="ks">"Lowest:"</span>, lowest)
+<span class="kw">print</span>(<span class="ks">"Average:"</span>, round(avg,<span class="km">2</span>))
+<span class="kw">print</span>(<span class="ks">"Days above average:"</span>, above)</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Array filled with 7 float inputs using loop</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Highest/lowest found by iterating with comparison</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Average = total/7, correct accumulation</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Above-average count with second loop or combined</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">All outputs correct</span><span class="ms-pts">[1]</span></div></div></div></div><div class="qcard"><div class="qcard-top"><div class="qnum" style="background:#aa88ff;color:#000;">Q02</div><div class="qtitle">2D Array Operations</div><div class="marks">7 marks</div></div><div class="qbody"><p>A 2D array <code>grid</code> has 3 rows and 4 columns, storing integer scores.</p>
+<p>The contents are shown below:</p>
+<table class="trace-table"><thead><tr><th>Row/Col</th><th>[0]</th><th>[1]</th><th>[2]</th><th>[3]</th></tr></thead>
+<tbody>
+<tr><td>Row 0</td><td>12</td><td>7</td><td>19</td><td>4</td></tr>
+<tr><td>Row 1</td><td>3</td><td>15</td><td>8</td><td>22</td></tr>
+<tr><td>Row 2</td><td>9</td><td>11</td><td>6</td><td>17</td></tr>
+</tbody></table>
+<p><strong>(a)</strong> Write code to declare and initialise this 2D array. [2]<br>
+<strong>(b)</strong> Write code to output all values in <strong>row 1</strong>. [2]<br>
+<strong>(c)</strong> Write code to find and output the <strong>total of all values</strong> in the array. [3]</p><button class="toggle-btn ms-btn" onclick="toggle(this,'d32')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="d32"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="ck"># (a)</span>
+grid = [[<span class="km">12</span>,<span class="km">7</span>,<span class="km">19</span>,<span class="km">4</span>],[<span class="km">3</span>,<span class="km">15</span>,<span class="km">8</span>,<span class="km">22</span>],[<span class="km">9</span>,<span class="km">11</span>,<span class="km">6</span>,<span class="km">17</span>]]
+
+<span class="ck"># (b)</span>
+<span class="kw">for</span> col <span class="kw">in</span> range(<span class="km">4</span>):
+    <span class="kw">print</span>(grid[<span class="km">1</span>][col])
+
+<span class="ck"># (c)</span>
+total = <span class="km">0</span>
+<span class="kw">for</span> row <span class="kw">in</span> range(<span class="km">3</span>):
+    <span class="kw">for</span> col <span class="kw">in</span> range(<span class="km">4</span>):
+        total = total + grid[row][col]
+<span class="kw">print</span>(<span class="ks">"Total:"</span>, total)   <span class="ck"># 133</span></div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">(a) Correct 2D list with 3 rows × 4 columns, all values</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">(b) Loop from 0–3 accessing grid[1][col], prints each</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">(c) Nested loop rows 0–2, cols 0–3; total accumulated; output 133</span><span class="ms-pts">[3]</span></div></div></div></div><div class="section-sep"><h2>Section B — Stack &amp; Queue</h2></div><div class="qcard"><div class="qcard-top"><div class="qnum" style="background:#aa88ff;color:#000;">Q03</div><div class="qtitle">Stack Implementation & Trace</div><div class="marks">8 marks</div></div><div class="qbody"><p>A stack is implemented using a Python list with a <strong>top pointer</strong>. The stack has a maximum size of 5.</p>
+<p>The operations are: <code>push(item)</code>, <code>pop()</code>, <code>peek()</code>, <code>is_empty()</code>, <code>is_full()</code>.</p>
+<p>Write all five functions. Then trace the following operations and complete the table:</p>
+<table class="trace-table"><thead><tr><th>Operation</th><th>Stack Contents (bottom→top)</th><th>Return Value / Output</th></tr></thead>
+<tbody>
+<tr><td>push(10)</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>push(20)</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>push(30)</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>peek()</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>pop()</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>push(40)</td><td class="blank"></td><td class="blank"></td></tr>
+</tbody></table><button class="toggle-btn ms-btn" onclick="toggle(this,'d33')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="d33"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="ky">stack</span> = []
+MAX = <span class="km">5</span>
+
+<span class="kw">def</span> <span class="ky">is_empty</span>(): <span class="kw">return</span> len(stack) == <span class="km">0</span>
+<span class="kw">def</span> <span class="ky">is_full</span>():  <span class="kw">return</span> len(stack) == MAX
+
+<span class="kw">def</span> <span class="ky">push</span>(item):
+    <span class="kw">if</span> is_full(): <span class="kw">print</span>(<span class="ks">"Stack overflow"</span>)
+    <span class="kw">else</span>: stack.append(item)
+
+<span class="kw">def</span> <span class="ky">pop</span>():
+    <span class="kw">if</span> is_empty(): <span class="kw">print</span>(<span class="ks">"Stack underflow"</span>); <span class="kw">return</span> <span class="ck">None</span>
+    <span class="kw">return</span> stack.pop()
+
+<span class="kw">def</span> <span class="ky">peek</span>():
+    <span class="kw">if</span> is_empty(): <span class="kw">return</span> <span class="ck">None</span>
+    <span class="kw">return</span> stack[-<span class="km">1</span>]</div><div class="ans-code" style="white-space:pre-wrap;font-size:13px;">Trace Table Answers:
+push(10) → [10]           return: none
+push(20) → [10,20]        return: none
+push(30) → [10,20,30]     return: none
+peek()   → [10,20,30]     return: 30
+pop()    → [10,20]        return: 30
+push(40) → [10,20,40]     return: none</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">All 5 functions defined with correct logic</span><span class="ms-pts">[3]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">push checks is_full before appending; pop checks is_empty before removing</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">peek returns stack[-1] without removing</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Trace table: all 6 rows correct</span><span class="ms-pts">[3]</span></div></div></div></div><div class="qcard"><div class="qcard-top"><div class="qnum" style="background:#aa88ff;color:#000;">Q04</div><div class="qtitle">Queue Theory & Trace</div><div class="marks">7 marks</div></div><div class="qbody"><p>A queue stores customer numbers at a help desk. It uses <strong>front</strong> and <strong>rear</strong> pointers and a fixed-size array of 6.</p>
+<p><strong>(a)</strong> Describe the difference between a stack and a queue, including the terms LIFO and FIFO. [3]</p>
+<p><strong>(b)</strong> Starting from an empty queue, trace the following operations:</p>
+<ul><li>enqueue(1), enqueue(2), enqueue(3), dequeue(), enqueue(4), dequeue()</li></ul>
+<p>Show <strong>front pointer</strong>, <strong>rear pointer</strong>, and <strong>queue contents</strong> after each step. [4]</p><button class="toggle-btn ms-btn" onclick="toggle(this,'d34')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="d34"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code" style="white-space:pre-wrap;font-size:13px;">(a) Mark Scheme:
+• A stack is LIFO — Last In First Out; the last item added is the first removed [1]
+• A queue is FIFO — First In First Out; the first item added is the first removed [1]
+• Example: stack = book pile (take top first); queue = supermarket checkout (first in, first out) [1]
+
+(b) Trace:
+After enqueue(1): front=0, rear=0, contents=[1]
+After enqueue(2): front=0, rear=1, contents=[1,2]
+After enqueue(3): front=0, rear=2, contents=[1,2,3]
+After dequeue():  front=1, rear=2, contents=[_,2,3]  → returns 1
+After enqueue(4): front=1, rear=3, contents=[_,2,3,4]
+After dequeue():  front=2, rear=3, contents=[_,_,3,4] → returns 2</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">LIFO defined correctly for stack with example</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">FIFO defined correctly for queue with example</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Explanation of difference — removal point</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Correct front/rear after each enqueue/dequeue (1 per step, max 4)</span><span class="ms-pts">[4]</span></div></div></div></div>
+</div>
+<script>
+function toggle(btn,id){var el=document.getElementById(id);el.classList.toggle('show');btn.textContent=el.classList.contains('show')?'▲ Hide Answer':'▼ Show Answer / Mark Scheme';}
+</script>
+</div></body></html>

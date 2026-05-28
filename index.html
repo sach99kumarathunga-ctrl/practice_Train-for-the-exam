@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGCSE CS — Edexcel Past Papers Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#050a0f; --surface:#0b1118; --card:#0e1520; --card-h:#121c28;
+  --border:#1a2a3a; --border2:#243547;
+  --text:#d4e8f5; --muted:#5a7a99; --muted2:#3a5a77;
+  --cyan:#00d4ff; --green:#00ff88; --amber:#ffb800; --red:#ff4466; --purple:#aa88ff;
+  --mono:'Space Mono',monospace; --sans:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:52px 52px;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 40px;border-bottom:1px solid var(--border);background:rgba(5,10,15,0.92);backdrop-filter:blur(14px);position:sticky;top:0;z-index:100}
+.nav-logo{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--cyan);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.ndot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,255,136,0.5)}50%{opacity:.7;box-shadow:0 0 0 6px rgba(0,255,136,0)}}
+.nav-badge{font-family:var(--mono);font-size:10px;color:var(--muted);border:1px solid var(--border2);padding:4px 12px;border-radius:4px;letter-spacing:1px}
+
+/* HERO */
+.hero{max-width:1160px;margin:0 auto;padding:70px 40px 50px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:4px;color:var(--cyan);text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--cyan)}
+.hero h1{font-family:var(--mono);font-size:clamp(26px,4vw,52px);font-weight:700;line-height:1.1;color:#fff;margin-bottom:16px}
+.hero h1 .c1{color:var(--cyan)} .hero h1 .c2{color:var(--green)}
+.hero-sub{font-size:15px;color:var(--muted);max-width:520px;line-height:1.7;font-weight:300;margin-bottom:40px}
+.stats{display:flex;gap:44px;flex-wrap:wrap;margin-bottom:40px}
+.stat-n{font-family:var(--mono);font-size:28px;font-weight:700;color:#fff}
+.stat-n span{color:var(--cyan)}
+.stat-l{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:3px}
+.ticker{display:inline-flex;align-items:center;gap:14px;border:1px solid var(--border2);border-radius:8px;background:var(--card);padding:11px 18px;max-width:520px}
+.tlbl{font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:2px;flex-shrink:0}
+.ttxt{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.cur{display:inline-block;width:8px;height:12px;background:var(--cyan);margin-left:2px;vertical-align:middle;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* MODULES WRAPPER */
+.modules{max-width:1160px;margin:0 auto;padding:0 40px 90px;display:flex;flex-direction:column;gap:0}
+
+/* EACH ROW = one module */
+.module-row{display:flex;flex-direction:row;align-items:stretch;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px;background:var(--card);transition:border-color .25s,box-shadow .25s}
+.module-row:hover{border-color:var(--rc,var(--cyan));box-shadow:0 8px 40px rgba(0,0,0,0.35)}
+
+/* LEFT LABEL STRIP */
+.mod-label{
+  width:56px;flex-shrink:0;
+  background:var(--rc,var(--cyan));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  padding:16px 0;
+  position:relative;
+}
+.mod-num{font-family:var(--mono);font-size:10px;font-weight:700;color:#000;letter-spacing:1px;writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);text-transform:uppercase}
+.mod-icon{font-size:18px;line-height:1}
+
+/* PAST PAPER CARD */
+.pp-card{
+  flex:1;min-width:0;
+  padding:22px 26px;
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;gap:10px;
+  text-decoration:none;color:inherit;
+  transition:background .2s;
+  cursor:pointer;
+}
+.pp-card:hover{background:var(--card-h)}
+.pp-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pp-tag{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--rc,var(--cyan));text-transform:uppercase;opacity:.7}
+.pp-title{font-size:15px;font-weight:600;color:#fff;line-height:1.35}
+.pp-desc{font-size:13px;color:var(--muted);line-height:1.6}
+.pp-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.pill{font-family:var(--mono);font-size:10px;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.pp-arrow{font-size:14px;color:var(--muted2);transition:color .2s,transform .2s;flex-shrink:0}
+.pp-card:hover .pp-arrow{color:var(--rc,var(--cyan));transform:translateX(4px)}
+
+/* PRACTICE CARD */
+.pr-card{
+  width:220px;flex-shrink:0;
+  padding:22px 22px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  text-decoration:none;color:inherit;
+  transition:background .2s;
+  cursor:pointer;
+  background:rgba(0,255,136,0.03);
+}
+.pr-card:hover{background:rgba(0,255,136,0.07)}
+.pr-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--green);text-transform:uppercase;opacity:.7}
+.pr-title{font-size:13px;font-weight:600;color:#fff;line-height:1.4}
+.pr-count{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.pr-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;
+  padding:8px 14px;border-radius:7px;
+  background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.3);color:var(--green);
+  transition:background .2s,border-color .2s;width:fit-content;
+}
+.pr-card:hover .pr-btn{background:rgba(0,255,136,0.18);border-color:rgba(0,255,136,0.55)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:22px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ftxt{font-family:var(--mono);font-size:10px;color:var(--muted2);letter-spacing:1px}
+.fdots{display:flex;gap:6px}
+.dot{width:6px;height:6px;border-radius:50%}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hero{animation:fadeUp .55s ease both}
+.module-row{animation:fadeUp .45s ease both}
+
+@media(max-width:760px){
+  nav{padding:14px 18px}
+  .hero{padding:44px 18px 32px}
+  .modules{padding:0 18px 60px}
+  .pr-card{width:160px;padding:16px 14px}
+  .mod-label{width:44px}
+  .pp-card{padding:16px 16px}
+  .module-row{flex-direction:column}
+  .pr-card{width:100%;border-top:1px solid var(--border);border-right:none}
+  .mod-label{width:100%;height:42px;flex-direction:row;padding:0 16px;writing-mode:initial}
+  .mod-num{writing-mode:initial;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <div class="nav-logo"><div class="ndot"></div>IGCSE&nbsp;CS&nbsp;Hub</div>
+  <div class="nav-badge">EDEXCEL &bull; SPEC 2017+</div>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">Edexcel Computer Science &mdash; Modular Past Papers</div>
+  <h1>Train for the<br><span class="c1">exam.</span> <span class="c2">Module by module.</span></h1>
+  <p class="hero-sub">Curated IGCSE past paper questions organised by topic, plus original practice questions with full mark schemes — all in one place.</p>
+  <div class="stats">
+    <div><div class="stat-n">10<span>+</span></div><div class="stat-l">Modules</div></div>
+    <div><div class="stat-n">200<span>+</span></div><div class="stat-l">Past Paper Qs</div></div>
+    <div><div class="stat-n">50<span>+</span></div><div class="stat-l">Practice Qs</div></div>
+    <div><div class="stat-n">8<span>yrs</span></div><div class="stat-l">Papers</div></div>
+  </div>
+  <div class="ticker">
+    <div class="tlbl">// TOPICS</div>
+    <div class="ttxt"><span id="ticker"></span><span class="cur"></span></div>
+  </div>
+</section>
+
+<div class="modules">
+
+  <!-- ROW 01 -->
+  <div class="module-row" style="--rc:#00d4ff;">
+    <div class="mod-label" style="background:#00d4ff;">
+      <div class="mod-icon">💻</div>
+      <div class="mod-num" style="color:#000;">MOD 01</div>
+    </div>
+    <a class="pp-card" href="programming_pastpapers_v2_1.html">
+      <div class="pp-top"><div class="pp-tag">Past Papers</div><div class="pp-arrow">→</div></div>
+      <div class="pp-title">Programming Past Papers</div>
+      <div class="pp-desc">Complete programming questions from past papers covering algorithms, control structures, and problem solving.</div>
+      <div class="pp-pills">
+        <span class="pill" style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);color:#00d4ff;">Python / Pseudocode</span>
+        <span class="pill" style="background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.25);color:#00ff88;">Core</span>
+      </div>
+    </a>
+    <a class="pr-card" href="practice_programming.html">
+      <div>
+        <div class="pr-label">✦ Practice</div>
+        <div class="pr-title">Programming Practice Questions</div>
+        <div class="pr-count">5 questions &nbsp;·&nbsp; with mark schemes</div>
+      </div>
+      <div class="pr-btn">Open Practice →</div>
+    </a>
+  </div>
+
+  <!-- ROW 02 -->
+  <div class="module-row" style="--rc:#00ff88;">
+    <div class="mod-label" style="background:#00ff88;">
+      <div class="mod-icon">🔤</div>
+      <div class="mod-num" style="color:#000;">MOD 02</div>
+    </div>
+    <a class="pp-card" href="strings_text_processing__1_.html">
+      <div class="pp-top"><div class="pp-tag">Past Papers</div><div class="pp-arrow">→</div></div>
+      <div class="pp-title">Strings &amp; Text Processing</div>
+      <div class="pp-desc">String manipulation, concatenation, slicing, searching, and all text processing operations.</div>
+      <div class="pp-pills">
+        <span class="pill" style="background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.25);color:#00ff88;">String Ops</span>
+        <span class="pill" style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);color:#00d4ff;">LEN / MID / LEFT</span>
+      </div>
+    </a>
+    <a class="pr-card" href="practice_strings.html">
+      <div>
+        <div class="pr-label">✦ Practice</div>
+        <div class="pr-title">Strings Practice Questions</div>
+        <div class="pr-count">5 questions &nbsp;·&nbsp; with mark schemes</div>
+      </div>
+      <div class="pr-btn">Open Practice →</div>
+    </a>
+  </div>
+
+  <!-- ROW 03 -->
+  <div class="module-row" style="--rc:#aa88ff;">
+    <div class="mod-label" style="background:#aa88ff;">
+      <div class="mod-icon">📦</div>
+      <div class="mod-num" style="color:#000;">MOD 03</div>
+    </div>
+    <a class="pp-card" href="arrays_data_structures_igcse.html">
+      <div class="pp-top"><div class="pp-tag">Past Papers</div><div class="pp-arrow">→</div></div>
+      <div class="pp-title">Arrays &amp; Data Structures</div>
+      <div class="pp-desc">1D &amp; 2D arrays, records, stacks, queues, and linked lists — with past paper application questions.</div>
+      <div class="pp-pills">
+        <span class="pill" style="background:rgba(170,136,255,0.1);border:1px solid rgba(170,136,255,0.25);color:#aa88ff;">Arrays</span>
+        <span class="pill" style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);color:#00d4ff;">Stack / Queue</span>
+      </div>
+    </a>
+    <a class="pr-card" href="practice_arrays.html">
+      <div>
+        <div class="pr-label">✦ Practice</div>
+        <div class="pr-title">Arrays Practice Questions</div>
+        <div class="pr-count">4 questions &nbsp;·&nbsp; with mark schemes</div>
+      </div>
+      <div class="pr-btn">Open Practice →</div>
+    </a>
+  </div>
+
+  <!-- ROW 04 -->
+  <div class="module-row" style="--rc:#ffb800;">
+    <div class="mod-label" style="background:#ffb800;">
+      <div class="mod-icon">🗂️</div>
+      <div class="mod-num" style="color:#000;">MOD 04</div>
+    </div>
+    <a class="pp-card" href="file_handling_igcse_1__1_.html">
+      <div class="pp-top"><div class="pp-tag">Past Papers</div><div class="pp-arrow">→</div></div>
+      <div class="pp-title">File Handling</div>
+      <div class="pp-desc">Reading, writing, appending to files. Sequential and random file access patterns from real exam questions.</div>
+      <div class="pp-pills">
+        <span class="pill" style="background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.25);color:#ffb800;">OPEN / CLOSE</span>
+        <span class="pill" style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);color:#00d4ff;">READ / WRITE</span>
+      </div>
+    </a>
+    <a class="pr-card" href="practice_file_handling.html">
+      <div>
+        <div class="pr-label">✦ Practice</div>
+        <div class="pr-title">File Handling Practice Questions</div>
+        <div class="pr-count">4 questions &nbsp;·&nbsp; with mark schemes</div>
+      </div>
+      <div class="pr-btn">Open Practice →</div>
+    </a>
+  </div>
+
+  <!-- ROW 05 -->
+  <div class="module-row" style="--rc:#ff4466;">
+    <div class="mod-label" style="background:#ff4466;">
+      <div class="mod-icon">✅</div>
+      <div class="mod-num" style="color:#000;">MOD 05</div>
+    </div>
+    <a class="pp-card" href="input_output_validation_igcse.html">
+      <div class="pp-top"><div class="pp-tag">Past Papers</div><div class="pp-arrow">→</div></div>
+      <div class="pp-title">Input, Output &amp; Validation</div>
+      <div class="pp-desc">INPUT/OUTPUT statements, validation routines — range check, type check, presence check, and format check.</div>
+      <div class="pp-pills">
+        <span class="pill" style="background:rgba(255,68,102,0.1);border:1px solid rgba(255,68,102,0.25);color:#ff4466;">Validation</span>
+        <span class="pill" style="background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.25);color:#00ff88;">I/O</span>
+      </div>
+    </a>
+    <a class="pr-card" href="practice_validation.html">
+      <div>
+        <div class="pr-label">✦ Practice</div>
+        <div class="pr-title">Validation Practice Questions</div>
+        <div class="pr-count">4 questions &nbsp;·&nbsp; with mark schemes</div>
+      </div>
+      <div class="pr-btn">Open Practice →</div>
+    </a>
+  </div>
+
+  <!-- ROW 06 -->
+  <div class="module-row" style="--rc:#00d4ff;">
+    <div class="mod-label" style="background:#00d4ff;">
+      <div class="mod-icon">🔍</div>
+      <div class="mod-num" style="color:#000;">MOD 06</div>
+    </div>
+    <a class="pp-card" href="searching_sorting_algorithms.html">
+      <div class="pp-top"><div class="pp-tag">Past Papers</div><div class="pp-arrow">→</div></div>
+      <div class="pp-title">Searching &amp; Sorting Algorithms</div>
+      <div class="pp-desc">Linear search, binary search, bubble sort, insertion sort &amp; merge sort — trace-through and written answers.</div>
+      <div class="pp-pills">
+        <span class="pill" style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);color:#00d4ff;">Binary Search</span>
+        <span class="pill" style="background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.25);color:#ffb800;">Bubble Sort</span>
+      </div>
+    </a>
+    <a class="pr-card" href="practice_searching_sorting.html">
+      <div>
+        <div class="pr-label">✦ Practice</div>
+        <div class="pr-title">Searching &amp; Sorting Practice</div>
+        <div class="pr-count">5 questions &nbsp;·&nbsp; with mark schemes</div>
+      </div>
+      <div class="pr-btn">Open Practice →</div>
+    </a>
+  </div>
+
+  <!-- ROW 07 -->
+  <div class="module-row" style="--rc:#00ff88;">
+    <div class="mod-label" style="background:#00ff88;">
+      <div class="mod-icon">📊</div>
+      <div class="mod-num" style="color:#000;">MOD 07</div>
+    </div>
+    <a class="pp-card" href="flowcharts_pseudocode.html">
+      <div class="pp-top"><div class="pp-tag">Past Papers</div><div class="pp-arrow">→</div></div>
+      <div class="pp-title">Flowcharts &amp; Pseudocode</div>
+      <div class="pp-desc">Design, read, and trace flowcharts. Convert between pseudocode and flowchart representations.</div>
+      <div class="pp-pills">
+        <span class="pill" style="background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.25);color:#00ff88;">Flowcharts</span>
+        <span class="pill" style="background:rgba(170,136,255,0.1);border:1px solid rgba(170,136,255,0.25);color:#aa88ff;">Pseudocode</span>
+      </div>
+    </a>
+    <a class="pr-card" href="practice_flowcharts.html">
+      <div>
+        <div class="pr-label">✦ Practice</div>
+        <div class="pr-title">Flowcharts Practice Questions</div>
+        <div class="pr-count">3 questions &nbsp;·&nbsp; with mark schemes</div>
+      </div>
+      <div class="pr-btn">Open Practice →</div>
+    </a>
+  </div>
+
+  <!-- ROW 08 -->
+  <div class="module-row" style="--rc:#ff4466;">
+    <div class="mod-label" style="background:#ff4466;">
+      <div class="mod-icon">🔒</div>
+      <div class="mod-num" style="color:#000;">MOD 08</div>
+    </div>
+    <a class="pp-card" href="encryption_pastpapers.html">
+      <div class="pp-top"><div class="pp-tag">Past Papers</div><div class="pp-arrow">→</div></div>
+      <div class="pp-title">Encryption</div>
+      <div class="pp-desc">Caesar cipher, symmetric &amp; asymmetric encryption, public/private keys, and SSL/TLS from exam papers.</div>
+      <div class="pp-pills">
+        <span class="pill" style="background:rgba(255,68,102,0.1);border:1px solid rgba(255,68,102,0.25);color:#ff4466;">Cryptography</span>
+        <span class="pill" style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);color:#00d4ff;">Security</span>
+      </div>
+    </a>
+    <a class="pr-card" href="practice_encryption.html">
+      <div>
+        <div class="pr-label">✦ Practice</div>
+        <div class="pr-title">Encryption Practice Questions</div>
+        <div class="pr-count">4 questions &nbsp;·&nbsp; with mark schemes</div>
+      </div>
+      <div class="pr-btn">Open Practice →</div>
+    </a>
+  </div>
+
+  <!-- ROW 09 -->
+  <div class="module-row" style="--rc:#aa88ff;">
+    <div class="mod-label" style="background:#aa88ff;">
+      <div class="mod-icon">🔬</div>
+      <div class="mod-num" style="color:#000;">MOD 09</div>
+    </div>
+    <a class="pp-card" href="code_analysis.html">
+      <div class="pp-top"><div class="pp-tag">Past Papers</div><div class="pp-arrow">→</div></div>
+      <div class="pp-title">Code Analysis</div>
+      <div class="pp-desc">Trace tables, dry-run exercises, identifying errors, predicting output, and debugging questions.</div>
+      <div class="pp-pills">
+        <span class="pill" style="background:rgba(170,136,255,0.1);border:1px solid rgba(170,136,255,0.25);color:#aa88ff;">Trace Tables</span>
+        <span class="pill" style="background:rgba(255,68,102,0.1);border:1px solid rgba(255,68,102,0.25);color:#ff4466;">Debugging</span>
+      </div>
+    </a>
+    <a class="pr-card" href="practice_code_analysis.html">
+      <div>
+        <div class="pr-label">✦ Practice</div>
+        <div class="pr-title">Code Analysis Practice Questions</div>
+        <div class="pr-count">4 questions &nbsp;·&nbsp; with mark schemes</div>
+      </div>
+      <div class="pr-btn">Open Practice →</div>
+    </a>
+  </div>
+
+  <!-- ROW 10 -->
+  <div class="module-row" style="--rc:#ffb800;">
+    <div class="mod-label" style="background:#ffb800;">
+      <div class="mod-icon">📝</div>
+      <div class="mod-num" style="color:#000;">MOD 10</div>
+    </div>
+    <a class="pp-card" href="theory_short_answer.html">
+      <div class="pp-top"><div class="pp-tag">Past Papers</div><div class="pp-arrow">→</div></div>
+      <div class="pp-title">Theory &amp; Short Answer</div>
+      <div class="pp-desc">Key definitions, explain-type questions, and short-answer theory from across all IGCSE CS topics.</div>
+      <div class="pp-pills">
+        <span class="pill" style="background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.25);color:#ffb800;">Theory</span>
+        <span class="pill" style="background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.25);color:#00ff88;">Definitions</span>
+      </div>
+    </a>
+    <a class="pr-card" href="practice_theory.html">
+      <div>
+        <div class="pr-label">✦ Practice</div>
+        <div class="pr-title">Theory Practice Questions</div>
+        <div class="pr-count">5 questions &nbsp;·&nbsp; with mark schemes</div>
+      </div>
+      <div class="pr-btn">Open Practice →</div>
+    </a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="ftxt">IGCSE EDEXCEL COMPUTER SCIENCE &mdash; PAST PAPERS HUB &mdash; v3.0</div>
+  <div class="fdots">
+    <div class="dot" style="background:#00d4ff;"></div>
+    <div class="dot" style="background:#00ff88;"></div>
+    <div class="dot" style="background:#ffb800;"></div>
+  </div>
+</footer>
+
+</div>
+<script>
+const topics=['Programming constructs and algorithms...','String manipulation and text processing...','Arrays, stacks, queues and linked lists...','File handling: read, write, append...','Input validation and output formatting...','Binary search & bubble sort algorithms...','Flowchart symbols and pseudocode notation...','Encryption: Caesar cipher, RSA, SSL...','Code tracing and dry-run analysis...','Theory questions and key definitions...'];
+let ti=0,ci=0,del=false;
+const el=document.getElementById('ticker');
+function type(){
+  const cur=topics[ti];
+  if(!del){el.textContent=cur.slice(0,ci+1);ci++;if(ci===cur.length){del=true;setTimeout(type,1800);return;}}
+  else{el.textContent=cur.slice(0,ci-1);ci--;if(ci===0){del=false;ti=(ti+1)%topics.length;}}
+  setTimeout(type,del?20:42);
+}
+type();
+document.querySelectorAll('.module-row').forEach((r,i)=>{r.style.animationDelay=(0.06*i+0.1)+'s';});
+</script>
+</body>
+</html>

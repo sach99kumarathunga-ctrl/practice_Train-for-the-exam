@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowcharts & Pseudocode — IGCSE CS Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050a0f;--surface:#0b1118;--card:#0e1520;--border:#1a2a3a;--border2:#1f3348;--text:#d4e8f5;--muted:#5a7a99;--mono:'JetBrains Mono',monospace;--sans:'DM Sans',sans-serif;--ac:#00ff88;--green:#00ff88;--amber:#ffb800;--red:#ff4466;--purple:#aa88ff;--cyan:#00d4ff;--code-bg:#060d14;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;padding-bottom:80px}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 28px;border-bottom:1px solid var(--border);background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100}
+.nav-back{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--cyan);text-decoration:none;text-transform:uppercase}
+.nav-tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1px}
+header{padding:44px 40px 32px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--surface) 0%,var(--bg) 100%);border-top:3px solid var(--ac);position:relative;overflow:hidden}
+header::after{content:'PRACTICE';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:80px;font-weight:700;opacity:0.03;color:#fff;pointer-events:none}
+.h-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+header h1{font-family:var(--mono);font-size:clamp(20px,3.5vw,32px);font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px}
+header p{font-size:14px;color:var(--muted);max-width:600px;line-height:1.6;margin-bottom:16px}
+.header-pills{display:flex;gap:8px;flex-wrap:wrap}
+.hpill{font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:20px;}
+.container{max-width:900px;margin:0 auto;padding:0 24px}
+.ss{margin:48px 0 20px;display:flex;align-items:center;gap:16px}
+.ss h2{font-family:var(--mono);font-size:12px;letter-spacing:3px;text-transform:uppercase;white-space:nowrap;color:var(--ac)}
+.ss::after{content:'';flex:1;height:1px;background:var(--border)}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:22px;overflow:hidden;transition:border-color 0.2s}
+.qcard:hover{border-color:var(--border2)}
+.qt{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.qn{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;white-space:nowrap;margin-top:2px;background:var(--ac);color:#000}
+.qtl{font-size:15px;font-weight:600;color:#fff;line-height:1.4;flex:1}
+.mk{margin-left:auto;font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:var(--cyan)}
+.qb{padding:20px 22px}
+.qb p{font-size:14px;color:var(--text);line-height:1.75;margin-bottom:10px}
+.qb ul,.qb ol{padding-left:22px;margin-bottom:12px}
+.qb li{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:4px}
+.qb strong{color:#fff;font-weight:600}
+.cb{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.7;margin:12px 0;overflow-x:auto;white-space:pre}
+.tt{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+.tt th{background:var(--surface);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:1px;padding:8px 12px;border:1px solid var(--border);text-align:left}
+.tt td{padding:7px 12px;border:1px solid var(--border);font-family:var(--mono);font-size:13px;color:var(--text)}
+.tt td.bl{background:rgba(0,212,255,0.04);border:1px dashed var(--border2);min-width:80px}
+.nt{background:rgba(255,184,0,0.06);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:12px 16px;margin:12px 0;font-size:13px;color:var(--text);line-height:1.6}
+.tb{display:inline-flex;align-items:center;gap:8px;margin-top:16px;margin-right:10px;padding:8px 16px;border-radius:6px;border:1px solid var(--green);background:transparent;color:var(--green);font-family:var(--mono);font-size:11px;cursor:pointer;transition:all 0.2s;text-transform:uppercase}
+.ab{display:none;margin-top:16px;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;animation:fi 0.3s ease}
+.ab.show{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.al{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-bottom:10px}
+.ac{font-family:var(--mono);font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto}
+.mr{display:flex;align-items:baseline;gap:10px;margin-bottom:7px;font-size:13px}
+.mc{color:var(--green);font-family:var(--mono);flex-shrink:0}
+.mt{color:var(--text);line-height:1.5}
+.mp{color:var(--muted);font-family:var(--mono);font-size:11px;flex-shrink:0;margin-left:auto}
+.ml{font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;padding-top:12px;border-top:1px solid var(--border)}
+.ck{color:#00ff88}.ky{color:#ff9a3c}.kw{color:#61afef}.ks{color:#98c379}.kn{color:#e06c75}.km{color:#d19a66}
+@media(max-width:680px){header{padding:32px 20px 24px}.container{padding:0 16px}}
+</style></head><body><div class="wrap">
+<nav><a class="nav-back" href="index.html">&#8592; IGCSE CS Hub</a><span class="nav-tag">PRACTICE QUESTIONS &mdash; EDEXCEL</span></nav>
+<header>
+  <div class="h-eyebrow">Module 07 — Practice Questions</div>
+  <h1>Flowcharts &amp; Pseudocode — Practice Set</h1>
+  <p>Read, trace, write and convert flowcharts and pseudocode. All symbols tested — decision, process, terminator, I/O. Edexcel standard.</p>
+  <div class="header-pills"><span class="hpill" style="background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.3);color:#00ff88;">Flowcharts</span><span class="hpill" style="background:rgba(170,136,255,0.1);border:1px solid rgba(170,136,255,0.3);color:#aa88ff;">Pseudocode</span><span class="hpill" style="background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.3);color:#ffb800;">10 Questions</span></div>
+</header>
+<div class="container"><div class="ss"><h2>Section A — Reading & Tracing</h2></div><div class="qcard"><div class="qt"><div class="qn" style="background:#00ff88;color:#000;">Q01</div><div class="qtl">Energy Bill Pseudocode Trace</div><div class="mk">7 marks</div></div><div class="qb"><p>The pseudocode below calculates an energy bill:</p>
+<div class="cb">BEGIN
+  INPUT units
+  IF units &lt;= 100 THEN
+      charge = units * 0.15
+  ELSEIF units &lt;= 300 THEN
+      charge = (100 * 0.15) + ((units - 100) * 0.12)
+  ELSE
+      charge = (100 * 0.15) + (200 * 0.12) + ((units - 300) * 0.10)
+  ENDIF
+  tax = charge * 0.05
+  total = charge + tax
+  OUTPUT "Bill: £", total
+END</div>
+<p><strong>(a)</strong> Trace the pseudocode with <code>units = 250</code>. Show all intermediate values. [5]</p>
+<p><strong>(b)</strong> What is the purpose of the <code>tax</code> calculation? [1]</p>
+<p><strong>(c)</strong> Name the type of structure used by the IF…ELSEIF…ELSE block. [1]</p><button class="tb" onclick="toggle(this,'fp1')">&#9660; Show Answer / Mark Scheme</button><div class="ab" id="fp1"><div class="al">Model Answer &amp; Mark Scheme</div><div class="ac" style="white-space:pre-wrap;">(a) Trace with units=250:
+• units=250, condition units<=100? No
+• units<=300? Yes (250<=300)
+• charge = (100*0.15) + ((250-100)*0.12)
+          = 15.00 + (150*0.12)
+          = 15.00 + 18.00 = 33.00
+• tax = 33.00 * 0.05 = 1.65
+• total = 33.00 + 1.65 = 34.65
+• Output: "Bill: £34.65"
+
+(b) tax adds 5% VAT / surcharge to the charge before outputting the final bill [1]
+
+(c) Selection (nested selection / IF-ELSEIF-ELSE structure) [1]</div><div class="ml">Mark Scheme</div><div class="mr"><span class="mc">✓</span><span class="mt">Correct branch taken (second ELSEIF)</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">charge = 15+18 = 33.00</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">tax = 1.65, total = 34.65</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Correct output</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(b) Adds 5% tax/VAT</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(c) Selection</span><span class="mp">[1]</span></div></div></div></div><div class="qcard"><div class="qt"><div class="qn" style="background:#00ff88;color:#000;">Q02</div><div class="qtl">Write Pseudocode — Number Statistics</div><div class="mk">8 marks</div></div><div class="qb"><p>Write pseudocode for a program that:</p>
+<ol><li>Inputs 10 integers from the user</li>
+<li>Outputs the <strong>sum</strong> and <strong>count of negative numbers</strong></li>
+<li>Outputs "Mostly positive" if more than 5 values are positive, otherwise "Mostly negative or equal"</li></ol>
+<p>Use correct Edexcel pseudocode conventions: <code>INPUT</code>, <code>OUTPUT</code>, <code>FOR...TO...NEXT</code>, <code>IF...THEN...ELSE...ENDIF</code>. [8]</p><button class="tb" onclick="toggle(this,'fp2')">&#9660; Show Answer / Mark Scheme</button><div class="ab" id="fp2"><div class="al">Model Answer &amp; Mark Scheme</div><div class="ac" style="white-space:pre-wrap;">BEGIN
+  sum ← 0
+  negCount ← 0
+  posCount ← 0
+  FOR i ← 1 TO 10
+      INPUT num
+      sum ← sum + num
+      IF num < 0 THEN
+          negCount ← negCount + 1
+      ELSE
+          posCount ← posCount + 1
+      ENDIF
+  NEXT i
+  OUTPUT "Sum:", sum
+  OUTPUT "Negative count:", negCount
+  IF posCount > 5 THEN
+      OUTPUT "Mostly positive"
+  ELSE
+      OUTPUT "Mostly negative or equal"
+  ENDIF
+END</div><div class="ml">Mark Scheme</div><div class="mr"><span class="mc">✓</span><span class="mt">FOR loop 1 TO 10 with NEXT</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">INPUT inside loop</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">sum accumulated correctly</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">negCount incremented for num<0</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">posCount incremented in ELSE</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Sum and negCount output</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">IF posCount>5 structure correct</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Both output strings correct</span><span class="mp">[1]</span></div></div></div></div><div class="ss"><h2>Section B — Flowchart Design</h2></div><div class="qcard"><div class="qt"><div class="qn" style="background:#00ff88;color:#000;">Q03</div><div class="qtl">Vending Machine Flowchart & Pseudocode</div><div class="mk">12 marks</div></div><div class="qb"><p>A vending machine flowchart must:</p>
+<ol><li>Accept a coin amount (multiples of 10p, 20p, 50p or £1)</li>
+<li>Display available products if amount >= 50p</li>
+<li>Accept a product choice (1–3)</li>
+<li>If choice is valid, dispense product and output change</li>
+<li>If choice is invalid, output "Invalid choice" and return coins</li></ol>
+<p><strong>(a)</strong> List the flowchart symbols needed and state what shape is used for each: decision, process, start/stop, input/output. [4]</p>
+<p><strong>(b)</strong> Write pseudocode that matches the flowchart described above. [8]</p><button class="tb" onclick="toggle(this,'fp3')">&#9660; Show Answer / Mark Scheme</button><div class="ab" id="fp3"><div class="al">Model Answer &amp; Mark Scheme</div><div class="ac" style="white-space:pre-wrap;">(a) Flowchart Symbols:
+• Terminator (Start/Stop): Oval / rounded rectangle [1]
+• Process: Rectangle [1]
+• Decision (Yes/No branch): Diamond / rhombus [1]
+• Input / Output: Parallelogram [1]
+
+(b) Pseudocode:
+BEGIN
+  INPUT amount
+  IF amount >= 50 THEN
+      OUTPUT "Products: 1-Cola(50p), 2-Juice(80p), 3-Water(40p)"
+      INPUT choice
+      IF choice >= 1 AND choice <= 3 THEN
+          IF choice = 1 THEN price = 50
+          ELSEIF choice = 2 THEN price = 80
+          ELSE price = 40
+          ENDIF
+          change = amount - price
+          OUTPUT "Dispensing product", choice
+          OUTPUT "Change:", change, "p"
+      ELSE
+          OUTPUT "Invalid choice"
+          OUTPUT "Returning", amount, "p"
+      ENDIF
+  ELSE
+      OUTPUT "Insufficient funds"
+  ENDIF
+END</div><div class="ml">Mark Scheme</div><div class="mr"><span class="mc">✓</span><span class="mt">(a) All 4 symbols with correct shape names</span><span class="mp">[4]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(b) Input amount and check >=50</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Product menu output</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Input choice; valid range check</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Price lookup and change calculation</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Output for both valid and invalid choice</span><span class="mp">[2]</span></div></div></div></div></div><script>function toggle(btn,id){var el=document.getElementById(id);el.classList.toggle("show");btn.textContent=el.classList.contains("show")?"▲ Hide Answer":"▼ Show Answer / Mark Scheme";}</script></div></body></html>

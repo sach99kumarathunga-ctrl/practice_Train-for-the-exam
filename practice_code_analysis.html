@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Analysis — IGCSE CS Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050a0f;--surface:#0b1118;--card:#0e1520;--border:#1a2a3a;--border2:#1f3348;--text:#d4e8f5;--muted:#5a7a99;--mono:'JetBrains Mono',monospace;--sans:'DM Sans',sans-serif;--ac:#aa88ff;--green:#00ff88;--amber:#ffb800;--cyan:#00d4ff;--code-bg:#060d14;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;padding-bottom:80px}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 28px;border-bottom:1px solid var(--border);background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100}
+.nav-back{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--cyan);text-decoration:none;text-transform:uppercase}
+.nav-tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1px}
+header{padding:44px 40px 32px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--surface) 0%,var(--bg) 100%);border-top:3px solid var(--ac);position:relative;overflow:hidden}
+header::after{content:'PRACTICE';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:80px;font-weight:700;opacity:0.03;color:#fff;pointer-events:none}
+.ey{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+header h1{font-family:var(--mono);font-size:clamp(20px,3.5vw,32px);font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px}
+header p{font-size:14px;color:var(--muted);max-width:600px;line-height:1.6;margin-bottom:16px}
+.hp{display:flex;gap:8px;flex-wrap:wrap}
+.hpill{font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:20px;}
+.ctr{max-width:900px;margin:0 auto;padding:0 24px}
+.ss{margin:48px 0 20px;display:flex;align-items:center;gap:16px}
+.ss h2{font-family:var(--mono);font-size:12px;letter-spacing:3px;text-transform:uppercase;white-space:nowrap;color:var(--ac)}
+.ss::after{content:'';flex:1;height:1px;background:var(--border)}
+.qc{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:22px;overflow:hidden;transition:border-color 0.2s}
+.qc:hover{border-color:var(--border2)}
+.qh{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.qn{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;white-space:nowrap;margin-top:2px;background:var(--ac);color:#000}
+.qtl{font-size:15px;font-weight:600;color:#fff;line-height:1.4;flex:1}
+.mk{margin-left:auto;font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:var(--cyan)}
+.qb{padding:20px 22px}
+.qb p{font-size:14px;color:var(--text);line-height:1.75;margin-bottom:10px}
+.qb ul,.qb ol{padding-left:22px;margin-bottom:12px}
+.qb li{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:4px}
+.qb strong{color:#fff;font-weight:600}
+.cb{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.7;margin:12px 0;overflow-x:auto;white-space:pre}
+.tt{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+.tt th{background:var(--surface);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:1px;padding:8px 12px;border:1px solid var(--border);text-align:left}
+.tt td{padding:7px 12px;border:1px solid var(--border);font-family:var(--mono);font-size:13px;color:var(--text)}
+.tt td.bl{background:rgba(0,212,255,0.04);border:1px dashed var(--border2);min-width:80px}
+.nt{background:rgba(255,184,0,0.06);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:12px 16px;margin:12px 0;font-size:13px;color:var(--text);line-height:1.6}
+.tb{display:inline-flex;align-items:center;gap:8px;margin-top:16px;margin-right:10px;padding:8px 16px;border-radius:6px;border:1px solid var(--green);background:transparent;color:var(--green);font-family:var(--mono);font-size:11px;cursor:pointer;transition:all 0.2s;text-transform:uppercase}
+.ab{display:none;margin-top:16px;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;animation:fi 0.3s ease}
+.ab.show{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.al{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-bottom:10px}
+.ac{font-family:var(--mono);font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto}
+.mr{display:flex;align-items:baseline;gap:10px;margin-bottom:7px;font-size:13px}
+.mc{color:var(--green);font-family:var(--mono);flex-shrink:0}
+.mt{color:var(--text);line-height:1.5}
+.mp{color:var(--muted);font-family:var(--mono);font-size:11px;flex-shrink:0;margin-left:auto}
+.ml{font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;padding-top:12px;border-top:1px solid var(--border)}
+.ck{color:#00ff88}.ky{color:#ff9a3c}.kw{color:#61afef}.ks{color:#98c379}.kn{color:#e06c75}.km{color:#d19a66}
+@media(max-width:680px){header{padding:32px 20px 24px}.ctr{padding:0 16px}}
+</style></head><body><div class="wrap">
+<nav><a class="nav-back" href="index.html">&#8592; IGCSE CS Hub</a><span class="nav-tag">PRACTICE QUESTIONS &mdash; EDEXCEL</span></nav>
+<header>
+  <div class="ey">Module 09 — Practice Questions</div>
+  <h1>Code Analysis — Practice Set</h1>
+  <p>Trace tables, dry runs, identify errors, predict output, debug code. All questions at IGCSE Edexcel standard.</p>
+  <div class="hp"><span class="hpill" style="background:rgba(170,136,255,0.1);border:1px solid rgba(170,136,255,0.3);color:#aa88ff;">Trace Tables</span><span class="hpill" style="background:rgba(255,68,102,0.1);border:1px solid rgba(255,68,102,0.3);color:#ff4466;">Debugging</span><span class="hpill" style="background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.3);color:#ffb800;">10 Questions</span></div>
+</header>
+<div class="ctr"><div class="ss"><h2>Section A — Trace Tables</h2></div><div class="qc"><div class="qh"><div class="qn" style="background:#aa88ff;color:#000;">Q01</div><div class="qtl">While Loop Trace</div><div class="mk">5 marks</div></div><div class="qb"><p>Trace the following code. Complete the trace table showing the value of each variable after each iteration:</p>
+<div class="cb">x = 1
+total = 0
+while x <= 5:
+    if x % 2 == 0:
+        total = total + x
+    x = x + 1
+print(total)</div>
+<table class="tt"><thead><tr><th>Iteration</th><th>x (start)</th><th>x % 2</th><th>total (after)</th><th>x (end)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="bl"></td><td class="bl"></td><td class="bl"></td><td class="bl"></td></tr>
+<tr><td>2</td><td class="bl"></td><td class="bl"></td><td class="bl"></td><td class="bl"></td></tr>
+<tr><td>3</td><td class="bl"></td><td class="bl"></td><td class="bl"></td><td class="bl"></td></tr>
+<tr><td>4</td><td class="bl"></td><td class="bl"></td><td class="bl"></td><td class="bl"></td></tr>
+<tr><td>5</td><td class="bl"></td><td class="bl"></td><td class="bl"></td><td class="bl"></td></tr>
+</tbody></table>
+<p>What does the program output? [1]</p><button class="tb" onclick="toggle(this,'ca1')">&#9660; Show Answer / Mark Scheme</button><div class="ab" id="ca1"><div class="al">Model Answer &amp; Mark Scheme</div><div class="ac" style="white-space:pre-wrap;">Trace Table:
+Iter | x(start) | x%2 | total(after) | x(end)
+  1  |    1     |  1  |      0       |   2
+  2  |    2     |  0  |      2       |   3    ← 0+2=2
+  3  |    3     |  1  |      2       |   4
+  4  |    4     |  0  |      6       |   5    ← 2+4=6
+  5  |    5     |  1  |      6       |   6
+
+Loop ends: x=6 > 5
+
+Output: 6</div><div class="ml">Mark Scheme</div><div class="mr"><span class="mc">✓</span><span class="mt">Iterations 1,3,5: total unchanged (odd numbers)</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Iteration 2: total=2</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Iteration 4: total=6</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">x incremented correctly each row</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Output: 6</span><span class="mp">[1]</span></div></div></div></div><div class="qc"><div class="qh"><div class="qn" style="background:#aa88ff;color:#000;">Q02</div><div class="qtl">Function Trace — Factorial</div><div class="mk">4 marks</div></div><div class="qb"><p>Trace the following function call. Show the trace table for <code>mystery(4)</code>:</p>
+<div class="cb">def mystery(n):
+    result = 1
+    for i in range(1, n+1):
+        result = result * i
+    return result
+
+print(mystery(4))</div>
+<table class="tt"><thead><tr><th>i</th><th>result (before)</th><th>result (after)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="bl"></td><td class="bl"></td></tr>
+<tr><td>2</td><td class="bl"></td><td class="bl"></td></tr>
+<tr><td>3</td><td class="bl"></td><td class="bl"></td></tr>
+<tr><td>4</td><td class="bl"></td><td class="bl"></td></tr>
+</tbody></table>
+<p><strong>(a)</strong> What does the function print? [1]</p>
+<p><strong>(b)</strong> What mathematical operation does this function compute? [1]</p><button class="tb" onclick="toggle(this,'ca2')">&#9660; Show Answer / Mark Scheme</button><div class="ab" id="ca2"><div class="al">Model Answer &amp; Mark Scheme</div><div class="ac" style="white-space:pre-wrap;">Trace:
+i=1: result = 1 * 1 = 1
+i=2: result = 1 * 2 = 2
+i=3: result = 2 * 3 = 6
+i=4: result = 6 * 4 = 24
+
+(a) Output: 24
+(b) Factorial (n!) — multiplies all integers from 1 to n</div><div class="ml">Mark Scheme</div><div class="mr"><span class="mc">✓</span><span class="mt">i=1: 1→1, i=2: 1→2, i=3: 2→6, i=4: 6→24 (all 4 rows)</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(a) 24</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(b) Factorial / n!</span><span class="mp">[1]</span></div></div></div></div><div class="ss"><h2>Section B — Debugging</h2></div><div class="qc"><div class="qh"><div class="qn" style="background:#aa88ff;color:#000;">Q03</div><div class="qtl">Find & Fix Three Errors</div><div class="mk">6 marks</div></div><div class="qb"><p>The following code is supposed to find the largest number in a list but contains <strong>three errors</strong>. Identify each error, state its type, and write the corrected code.</p>
+<div class="cb">numbers = [8, 3, 14, 7, 2]
+largest == numbers[0]
+for i in range(1, len(numbers)):
+    if numbers[i] > largest
+        largest = numbers[i+1]
+print("Largest:", largest)</div><button class="tb" onclick="toggle(this,'ca3')">&#9660; Show Answer / Mark Scheme</button><div class="ab" id="ca3"><div class="al">Model Answer &amp; Mark Scheme</div><div class="ac" style="white-space:pre-wrap;">Error 1: Line 2 — "largest == numbers[0]"
+• Type: Syntax error (logic error for assignment)
+• == is a comparison operator; should be = (assignment)
+• Fix: largest = numbers[0]
+
+Error 2: Line 4 — "if numbers[i] > largest" (missing colon)
+• Type: Syntax error
+• Fix: if numbers[i] > largest:
+
+Error 3: Line 5 — "largest = numbers[i+1]"
+• Type: Logic error
+• Should be numbers[i] not numbers[i+1] — we want to store the current element, not the next one
+• Fix: largest = numbers[i]
+
+Corrected code:
+numbers = [8, 3, 14, 7, 2]
+largest = numbers[0]
+for i in range(1, len(numbers)):
+    if numbers[i] > largest:
+        largest = numbers[i]
+print("Largest:", largest)   # Output: 14</div><div class="ml">Mark Scheme</div><div class="mr"><span class="mc">✓</span><span class="mt">Error 1: == instead of = on line 2; assignment error; fix = numbers[0]</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Error 2: missing colon after if condition; syntax error</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Error 3: numbers[i+1] should be numbers[i]; logic error</span><span class="mp">[2]</span></div></div></div></div><div class="qc"><div class="qh"><div class="qn" style="background:#aa88ff;color:#000;">Q04</div><div class="qtl">Capital Letter Counter — Debug</div><div class="mk">6 marks</div></div><div class="qb"><p>The program below should count how many words in a sentence start with a capital letter. It has two bugs. Find and fix them.</p>
+<div class="cb">sentence = "Alice and Bob Went To School"
+words = sentence.split()
+count = 1
+for word in words:
+    if word[0] == word[0].upper() and word[0].isalpha:
+        count = count + 1
+print("Capital words:", count)</div><button class="tb" onclick="toggle(this,'ca4')">&#9660; Show Answer / Mark Scheme</button><div class="ab" id="ca4"><div class="al">Model Answer &amp; Mark Scheme</div><div class="ac" style="white-space:pre-wrap;">Bug 1: count = 1  (line 3)
+• Should be count = 0 — counter must start at zero, not 1 (off-by-one error / logic error)
+
+Bug 2: word[0].isalpha  (line 5)
+• isalpha is a method — must be called with parentheses: word[0].isalpha()
+• Without (), it checks the method object (always truthy), not whether the char is a letter
+• Type: Syntax/logic error — missing ()
+
+Corrected code:
+sentence = "Alice and Bob Went To School"
+words = sentence.split()
+count = 0
+for word in words:
+    if word[0] == word[0].upper() and word[0].isalpha():
+        count = count + 1
+print("Capital words:", count)  # Output: 4 (Alice, Bob, Went, School)</div><div class="ml">Mark Scheme</div><div class="mr"><span class="mc">✓</span><span class="mt">Bug 1: count=1 → count=0; off-by-one/initialisation error</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Bug 2: .isalpha missing () — method not called; fix .isalpha()</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Corrected program outputs 4</span><span class="mp">[2]</span></div></div></div></div></div><script>function toggle(btn,id){var el=document.getElementById(id);el.classList.toggle("show");btn.textContent=el.classList.contains("show")?"▲ Hide Answer":"▼ Show Answer / Mark Scheme";}</script></div></body></html>

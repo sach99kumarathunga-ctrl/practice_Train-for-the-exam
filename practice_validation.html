@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Input Output & Validation — IGCSE CS Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050a0f;--surface:#0b1118;--card:#0e1520;--border:#1a2a3a;--border2:#1f3348;--text:#d4e8f5;--muted:#5a7a99;--mono:'JetBrains Mono',monospace;--sans:'DM Sans',sans-serif;--ac:#ff4466;--green:#00ff88;--amber:#ffb800;--red:#ff4466;--purple:#aa88ff;--cyan:#00d4ff;--code-bg:#060d14;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;padding-bottom:80px}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 28px;border-bottom:1px solid var(--border);background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100}
+.nav-back{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--cyan);text-decoration:none;text-transform:uppercase}
+.nav-tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1px}
+header{padding:44px 40px 32px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--surface) 0%,var(--bg) 100%);position:relative;overflow:hidden;border-top:3px solid var(--ac)}
+header::after{content:'PRACTICE';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:80px;font-weight:700;opacity:0.03;color:#fff;pointer-events:none}
+.h-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+header h1{font-family:var(--mono);font-size:clamp(20px,3.5vw,32px);font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px}
+header p{font-size:14px;color:var(--muted);max-width:600px;line-height:1.6;margin-bottom:16px}
+.header-pills{display:flex;gap:8px;flex-wrap:wrap}
+.hpill{font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:20px;letter-spacing:1px}
+.container{max-width:900px;margin:0 auto;padding:0 24px}
+.section-sep{margin:48px 0 20px;display:flex;align-items:center;gap:16px}
+.section-sep h2{font-family:var(--mono);font-size:12px;letter-spacing:3px;text-transform:uppercase;white-space:nowrap;color:var(--ac)}
+.section-sep::after{content:'';flex:1;height:1px;background:var(--border)}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:22px;overflow:hidden;transition:border-color 0.2s}
+.qcard:hover{border-color:var(--border2)}
+.qcard-top{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.qnum{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;white-space:nowrap;margin-top:2px;background:var(--ac);color:#000}
+.qtitle{font-size:15px;font-weight:600;color:#fff;line-height:1.4;flex:1}
+.marks{margin-left:auto;font-family:var(--mono);font-size:11px;white-space:nowrap;padding:3px 10px;border-radius:20px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:var(--cyan)}
+.qbody{padding:20px 22px}
+.qbody p{font-size:14px;color:var(--text);line-height:1.75;margin-bottom:10px}
+.qbody ul,.qbody ol{padding-left:22px;margin-bottom:12px}
+.qbody li{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:4px}
+.qbody strong{color:#fff;font-weight:600}
+.code-block{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.7;margin:12px 0;overflow-x:auto;white-space:pre}
+.trace-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+.trace-table th{background:var(--surface);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:1px;padding:8px 12px;border:1px solid var(--border);text-align:left}
+.trace-table td{padding:7px 12px;border:1px solid var(--border);font-family:var(--mono);font-size:13px;color:var(--text)}
+.trace-table td.blank{background:rgba(0,212,255,0.04);border:1px dashed var(--border2);min-width:80px}
+.note{background:rgba(255,184,0,0.06);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:12px 16px;margin:12px 0;font-size:13px;color:var(--text);line-height:1.6}
+.toggle-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;margin-right:10px;padding:8px 16px;border-radius:6px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:1px;cursor:pointer;transition:all 0.2s;text-transform:uppercase}
+.toggle-btn:hover,.toggle-btn.ms-btn{border-color:var(--green);color:var(--green)}
+.answer-block{display:none;margin-top:16px;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;animation:fadeIn 0.3s ease}
+.answer-block.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.ans-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-bottom:10px}
+.ans-code{font-family:var(--mono);font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto}
+.ms-row{display:flex;align-items:baseline;gap:10px;margin-bottom:7px;font-size:13px}
+.ms-check{color:var(--green);font-family:var(--mono);flex-shrink:0}
+.ms-text{color:var(--text);line-height:1.5}
+.ms-pts{color:var(--muted);font-family:var(--mono);font-size:11px;flex-shrink:0;margin-left:auto}
+.ms-label{font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;padding-top:12px;border-top:1px solid var(--border)}
+.ck{color:#00ff88}.ky{color:#ff9a3c}.kw{color:#61afef}.ks{color:#98c379}.kn{color:#e06c75}.km{color:#d19a66}
+@media(max-width:680px){header{padding:32px 20px 24px}.container{padding:0 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="nav-back" href="index.html">&#8592; IGCSE CS Hub</a>
+  <span class="nav-tag">PRACTICE QUESTIONS &mdash; EDEXCEL</span>
+</nav>
+<header>
+  <div class="h-eyebrow">Module 05 — Practice Questions</div>
+  <h1>Input, Output &amp; Validation — Practice Set</h1>
+  <p>Validation routines, range check, type check, presence check, format check, verification — exam-style questions with worked answers.</p>
+  <div class="header-pills"><span class="hpill" style="background:rgba(255,68,102,0.1);border:1px solid rgba(255,68,102,0.3);color:#ff4466;">Validation</span><span class="hpill" style="background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.3);color:#00ff88;">I/O</span><span class="hpill" style="background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.3);color:#ffb800;">10 Questions</span></div>
+</header>
+<div class="container"><div class="section-sep"><h2>Section A — Validation Theory</h2></div><div class="qcard"><div class="qcard-top"><div class="qnum" style="background:#ff4466;color:#000;">Q01</div><div class="qtitle">Validation Types Theory</div><div class="marks">10 marks</div></div><div class="qbody"><p><strong>(a)</strong> State the meaning of each validation check and give a suitable example for each: [8]</p>
+<table class="trace-table"><thead><tr><th>Validation Type</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Range check</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>Type check</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>Presence check</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>Format check</td><td class="blank"></td><td class="blank"></td></tr>
+</tbody></table>
+<p><strong>(b)</strong> Explain the difference between <strong>validation</strong> and <strong>verification</strong>. [2]</p><button class="toggle-btn ms-btn" onclick="toggle(this,'v1')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="v1"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code" style="white-space:pre-wrap;">(a) Mark Scheme (1 mark meaning + 1 mark example each = 2 per row):
+
+Range check: Checks that data falls within an acceptable minimum and maximum value [1]
+  Example: Age must be between 0 and 120; exam score must be 0–100 [1]
+
+Type check: Checks that data is of the correct data type [1]
+  Example: Year of birth must be an integer (not a letter or decimal) [1]
+
+Presence check: Checks that a field has not been left blank / empty [1]
+  Example: Username field must not be empty when creating an account [1]
+
+Format check: Checks that data matches a required pattern or template [1]
+  Example: UK postcode must match pattern AA99 9AA; date in DD/MM/YYYY format [1]
+
+(b) Validation vs Verification:
+• Validation: automatically checks whether data is reasonable/sensible/within rules [1]
+• Verification: checks that data has been entered correctly (matches original source) —
+  e.g. double entry of password, proofreading [1]</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Range check: meaning + example</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Type check: meaning + example</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Presence check: meaning + example</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Format check: meaning + example</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Validation defined correctly</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Verification defined correctly and distinguished</span><span class="ms-pts">[1]</span></div></div></div></div><div class="section-sep"><h2>Section B — Validation Programming</h2></div><div class="qcard"><div class="qcard-top"><div class="qnum" style="background:#ff4466;color:#000;">Q02</div><div class="qtitle">Age Input with Validation</div><div class="marks">7 marks</div></div><div class="qbody"><p>A doctor's system requires a patient's age to be entered. Write a program that:</p>
+<ul>
+<li>Inputs the age using a <strong>WHILE loop</strong> that keeps asking until the age is valid (1–120)</li>
+<li>Performs a <strong>type check</strong> — if the user types something that is not an integer, display an error and ask again</li>
+<li>Once valid, outputs: <code>Age accepted: X</code></li></ul><button class="toggle-btn ms-btn" onclick="toggle(this,'v2')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="v2"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="ky">valid</span> = <span class="ck">False</span>
+<span class="kw">while not</span> valid:
+    entry = input(<span class="ks">"Enter age (1-120): "</span>)
+    <span class="kw">if</span> entry.isdigit():
+        age = int(entry)
+        <span class="kw">if</span> <span class="km">1</span> <= age <= <span class="km">120</span>:
+            valid = <span class="ck">True</span>
+        <span class="kw">else</span>:
+            <span class="kw">print</span>(<span class="ks">"Error: age must be 1 to 120"</span>)
+    <span class="kw">else</span>:
+        <span class="kw">print</span>(<span class="ks">"Error: must be a whole number"</span>)
+<span class="kw">print</span>(<span class="ks">"Age accepted:"</span>, age)</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">WHILE loop with flag (valid = False/True) or WHILE condition</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Type check using .isdigit() or try/except before int()</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Range check 1<=age<=120 inside type check branch</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Error messages displayed for both failures</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Correct final output once valid</span><span class="ms-pts">[1]</span></div></div></div></div><div class="qcard"><div class="qcard-top"><div class="qnum" style="background:#ff4466;color:#000;">Q03</div><div class="qtitle">Date Format Validator</div><div class="marks">8 marks</div></div><div class="qbody"><p>A train booking system collects a travel date in <code>DD/MM/YYYY</code> format. Write a function <code>valid_date(d)</code> that:</p>
+<ul>
+<li>Checks the string is exactly <strong>10 characters</strong> long</li>
+<li>Checks characters at positions 2 and 5 are <strong>"/"</strong></li>
+<li>Checks all other characters are <strong>digits</strong></li>
+<li>Returns <code>True</code> if all checks pass, <code>False</code> otherwise</li></ul>
+<p>Write 4 test cases showing valid and invalid inputs with expected results. [3]</p><button class="toggle-btn ms-btn" onclick="toggle(this,'v3')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="v3"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="kw">def</span> <span class="ky">valid_date</span>(d):
+    <span class="kw">if</span> len(d) != <span class="km">10</span>:
+        <span class="kw">return</span> <span class="ck">False</span>
+    <span class="kw">if</span> d[<span class="km">2</span>] != <span class="ks">"/"</span> <span class="kw">or</span> d[<span class="km">5</span>] != <span class="ks">"/"</span>:
+        <span class="kw">return</span> <span class="ck">False</span>
+    <span class="kw">for</span> i <span class="kw">in</span> range(<span class="km">10</span>):
+        <span class="kw">if</span> i != <span class="km">2</span> <span class="kw">and</span> i != <span class="km">5</span>:
+            <span class="kw">if</span> <span class="kw">not</span> d[i].isdigit():
+                <span class="kw">return</span> <span class="ck">False</span>
+    <span class="kw">return</span> <span class="ck">True</span></div><div class="ans-code" style="white-space:pre-wrap;">Test Cases:
+"15/06/2025" → True  (valid date format)
+"1/6/2025"   → False (too short, only 8 chars)
+"15-06-2025" → False (dashes instead of slashes)
+"15/0A/2025" → False (letter in month field)</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Length check: len(d)!=10 → False</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Slash check at positions 2 and 5</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Digit check for all other positions</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Returns True only if all pass</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">4 test cases with 2+ invalid variants covering different failure modes</span><span class="ms-pts">[3]</span></div></div></div></div><div class="qcard"><div class="qcard-top"><div class="qnum" style="background:#ff4466;color:#000;">Q04</div><div class="qtitle">Score Entry with Lockout</div><div class="marks">6 marks</div></div><div class="qbody"><p>A game stores high scores. A player enters their score as an integer. Write a complete input routine that:</p>
+<ul><li>Uses a <strong>REPEAT…UNTIL</strong> style loop (do-while) — in Python, simulate this with a WHILE True and break</li>
+<li>Validates that score is between <strong>0 and 9999</strong></li>
+<li>After 3 failed attempts, outputs <code>"Too many invalid entries"</code> and exits with score = -1</li></ul><button class="toggle-btn ms-btn" onclick="toggle(this,'v4')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="v4"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="ky">attempts</span> = <span class="km">0</span>
+score = <span class="km">-1</span>
+<span class="kw">while</span> <span class="ck">True</span>:
+    entry = input(<span class="ks">"Enter score (0-9999): "</span>)
+    <span class="kw">if</span> entry.isdigit():
+        score = int(entry)
+        <span class="kw">if</span> <span class="km">0</span> <= score <= <span class="km">9999</span>:
+            <span class="kw">break</span>
+    attempts = attempts + <span class="km">1</span>
+    <span class="kw">if</span> attempts >= <span class="km">3</span>:
+        <span class="kw">print</span>(<span class="ks">"Too many invalid entries"</span>)
+        score = <span class="km">-1</span>
+        <span class="kw">break</span>
+    <span class="kw">print</span>(<span class="ks">"Invalid score. Try again."</span>)
+<span class="kw">if</span> score != <span class="km">-1</span>:
+    <span class="kw">print</span>(<span class="ks">"Score saved:"</span>, score)</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">WHILE True loop structure with break to exit</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Type check before int conversion</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Range check 0–9999</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Attempt counter incremented on failure; exits at 3</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">score set to -1 on lockout; valid path confirmed</span><span class="ms-pts">[1]</span></div></div></div></div>
+</div>
+<script>
+function toggle(btn,id){var el=document.getElementById(id);el.classList.toggle('show');btn.textContent=el.classList.contains('show')?'▲ Hide Answer':'▼ Show Answer / Mark Scheme';}
+</script>
+</div></body></html>

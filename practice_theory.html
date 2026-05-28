@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theory & Short Answer — IGCSE CS Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050a0f;--surface:#0b1118;--card:#0e1520;--border:#1a2a3a;--border2:#1f3348;--text:#d4e8f5;--muted:#5a7a99;--mono:'JetBrains Mono',monospace;--sans:'DM Sans',sans-serif;--ac:#ffb800;--green:#00ff88;--amber:#ffb800;--cyan:#00d4ff;--code-bg:#060d14;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;padding-bottom:80px}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 28px;border-bottom:1px solid var(--border);background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100}
+.nav-back{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--cyan);text-decoration:none;text-transform:uppercase}
+.nav-tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1px}
+header{padding:44px 40px 32px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--surface) 0%,var(--bg) 100%);border-top:3px solid var(--ac);position:relative;overflow:hidden}
+header::after{content:'PRACTICE';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:80px;font-weight:700;opacity:0.03;color:#fff;pointer-events:none}
+.ey{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+header h1{font-family:var(--mono);font-size:clamp(20px,3.5vw,32px);font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px}
+header p{font-size:14px;color:var(--muted);max-width:600px;line-height:1.6;margin-bottom:16px}
+.hp{display:flex;gap:8px;flex-wrap:wrap}
+.hpill{font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:20px;}
+.ctr{max-width:900px;margin:0 auto;padding:0 24px}
+.ss{margin:48px 0 20px;display:flex;align-items:center;gap:16px}
+.ss h2{font-family:var(--mono);font-size:12px;letter-spacing:3px;text-transform:uppercase;white-space:nowrap;color:var(--ac)}
+.ss::after{content:'';flex:1;height:1px;background:var(--border)}
+.qc{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:22px;overflow:hidden;transition:border-color 0.2s}
+.qc:hover{border-color:var(--border2)}
+.qh{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.qn{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;white-space:nowrap;margin-top:2px;background:var(--ac);color:#000}
+.qtl{font-size:15px;font-weight:600;color:#fff;line-height:1.4;flex:1}
+.mk{margin-left:auto;font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:var(--cyan)}
+.qb{padding:20px 22px}
+.qb p{font-size:14px;color:var(--text);line-height:1.75;margin-bottom:10px}
+.qb ul,.qb ol{padding-left:22px;margin-bottom:12px}
+.qb li{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:4px}
+.qb strong{color:#fff;font-weight:600}
+.cb{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.7;margin:12px 0;overflow-x:auto;white-space:pre}
+.tt{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+.tt th{background:var(--surface);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:1px;padding:8px 12px;border:1px solid var(--border);text-align:left}
+.tt td{padding:7px 12px;border:1px solid var(--border);font-family:var(--mono);font-size:13px;color:var(--text)}
+.tt td.bl{background:rgba(0,212,255,0.04);border:1px dashed var(--border2);min-width:80px}
+.nt{background:rgba(255,184,0,0.06);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:12px 16px;margin:12px 0;font-size:13px;color:var(--text);line-height:1.6}
+.tb{display:inline-flex;align-items:center;gap:8px;margin-top:16px;margin-right:10px;padding:8px 16px;border-radius:6px;border:1px solid var(--green);background:transparent;color:var(--green);font-family:var(--mono);font-size:11px;cursor:pointer;transition:all 0.2s;text-transform:uppercase}
+.ab{display:none;margin-top:16px;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;animation:fi 0.3s ease}
+.ab.show{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.al{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-bottom:10px}
+.ac{font-family:var(--mono);font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto}
+.mr{display:flex;align-items:baseline;gap:10px;margin-bottom:7px;font-size:13px}
+.mc{color:var(--green);font-family:var(--mono);flex-shrink:0}
+.mt{color:var(--text);line-height:1.5}
+.mp{color:var(--muted);font-family:var(--mono);font-size:11px;flex-shrink:0;margin-left:auto}
+.ml{font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;padding-top:12px;border-top:1px solid var(--border)}
+@media(max-width:680px){header{padding:32px 20px 24px}.ctr{padding:0 16px}}
+</style></head><body><div class="wrap">
+<nav><a class="nav-back" href="index.html">&#8592; IGCSE CS Hub</a><span class="nav-tag">PRACTICE QUESTIONS &mdash; EDEXCEL</span></nav>
+<header>
+  <div class="ey">Module 10 — Practice Questions</div>
+  <h1>Theory &amp; Short Answer — Practice Set</h1>
+  <p>Key definitions, explain-type questions, compare-and-contrast, and applied theory across all IGCSE CS topics. Edexcel standard mark schemes included.</p>
+  <div class="hp"><span class="hpill" style="background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.3);color:#ffb800;">Theory</span><span class="hpill" style="background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.3);color:#00ff88;">Definitions</span><span class="hpill" style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);color:#00d4ff;">10 Questions</span></div>
+</header>
+<div class="ctr"><div class="ss"><h2>Section A — Data Representation</h2></div><div class="qc"><div class="qh"><div class="qn" style="background:#ffb800;color:#000;">Q01</div><div class="qtl">Number Conversion</div><div class="mk">8 marks</div></div><div class="qb"><p><strong>(a)</strong> Convert the binary number <code>10110101</code> to denary (base 10). Show your working. [2]</p>
+<p><strong>(b)</strong> Convert the denary number <code>203</code> to binary. Show your working. [2]</p>
+<p><strong>(c)</strong> Convert <code>10110101</code> to hexadecimal. [2]</p>
+<p><strong>(d)</strong> Explain why hexadecimal is used by programmers instead of binary. [2]</p><button class="tb" onclick="toggle(this,'t1')">&#9660; Show Answer / Mark Scheme</button><div class="ab" id="t1"><div class="al">Model Answer &amp; Mark Scheme</div><div class="ac" style="white-space:pre-wrap;">(a) 10110101 to denary:
+128 + 0 + 32 + 16 + 0 + 4 + 0 + 1 = 181
+Position values: 128,64,32,16,8,4,2,1
+Bits:              1,  0, 1, 1,0,1,0,1
+Answer: 181
+
+(b) 203 to binary:
+203 ÷ 2 = 101 r1
+101 ÷ 2 = 50  r1
+50  ÷ 2 = 25  r0
+25  ÷ 2 = 12  r1
+12  ÷ 2 = 6   r0
+6   ÷ 2 = 3   r0
+3   ÷ 2 = 1   r1
+1   ÷ 2 = 0   r1
+Reading remainders bottom to top: 11001011
+
+(c) 10110101 → split into nibbles: 1011 | 0101
+1011 = 11 = B
+0101 = 5
+Answer: B5
+
+(d) Hexadecimal is more compact — one hex digit represents 4 bits [1]
+    It is easier for humans to read and remember than long binary strings [1]</div><div class="ml">Mark Scheme</div><div class="mr"><span class="mc">✓</span><span class="mt">(a) Correct working with place values; 181</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(b) Repeated division shown; 11001011</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(c) B5 — split into nibbles correctly</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(d) More compact/shorter; easier to read/less error-prone</span><span class="mp">[2]</span></div></div></div></div><div class="qc"><div class="qh"><div class="qn" style="background:#ffb800;color:#000;">Q02</div><div class="qtl">Image Representation Calculations</div><div class="mk">7 marks</div></div><div class="qb"><p><strong>(a)</strong> A pixel uses 3 bytes to store colour (RGB). Calculate the number of possible colours. [2]</p>
+<p><strong>(b)</strong> An image is 640 × 480 pixels. Calculate its file size in kilobytes (1 KB = 1024 bytes) without compression. Show your working. [3]</p>
+<p><strong>(c)</strong> Explain the effect of increasing colour depth on image quality and file size. [2]</p><button class="tb" onclick="toggle(this,'t2')">&#9660; Show Answer / Mark Scheme</button><div class="ab" id="t2"><div class="al">Model Answer &amp; Mark Scheme</div><div class="ac" style="white-space:pre-wrap;">(a) 3 bytes = 24 bits
+Number of colours = 2^24 = 16,777,216 (approximately 16.7 million)  [2]
+
+(b) Pixels = 640 × 480 = 307,200 pixels
+Bytes per pixel = 3
+Total bytes = 307,200 × 3 = 921,600 bytes
+KB = 921,600 ÷ 1024 = 900 KB  [3]
+
+(c) Increasing colour depth:
+• Increases quality — more colours available, images look more realistic [1]
+• Increases file size — more bits needed per pixel, so more storage required [1]</div><div class="ml">Mark Scheme</div><div class="mr"><span class="mc">✓</span><span class="mt">(a) 2^24 = 16,777,216 with working</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(b) 640×480=307200; ×3=921600; ÷1024=900 KB</span><span class="mp">[3]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(c) Quality increases; file size increases — both required</span><span class="mp">[2]</span></div></div></div></div><div class="ss"><h2>Section B — Hardware, Software & Networks</h2></div><div class="qc"><div class="qh"><div class="qn" style="background:#ffb800;color:#000;">Q03</div><div class="qtl">RAM vs ROM & CPU Cycle</div><div class="mk">9 marks</div></div><div class="qb"><p><strong>(a)</strong> Explain the difference between RAM and ROM. Include one use of each. [4]</p>
+<p><strong>(b)</strong> Describe the role of the CPU in executing a program. Include the terms: <em>fetch, decode, execute, ALU, control unit</em>. [5]</p><button class="tb" onclick="toggle(this,'t3')">&#9660; Show Answer / Mark Scheme</button><div class="ab" id="t3"><div class="al">Model Answer &amp; Mark Scheme</div><div class="ac" style="white-space:pre-wrap;">(a) RAM (Random Access Memory):
+• Volatile — contents lost when power is turned off [1]
+• Stores currently running programs and data temporarily [1]
+• Example: holds the open web browser and its data in use
+
+ROM (Read-Only Memory):
+• Non-volatile — contents retained without power [1]
+• Stores permanent firmware/BIOS that is needed at startup [1]
+• Example: stores boot instructions to start the computer
+
+(b) CPU Fetch-Decode-Execute Cycle:
+1. FETCH: The control unit fetches the next instruction from RAM using the program counter [1]
+2. DECODE: The control unit decodes the instruction to determine what operation to perform [1]
+3. EXECUTE: The ALU (Arithmetic Logic Unit) performs arithmetic or logical operations [1]
+   OR: Data is moved between memory and registers [1]
+The control unit manages and coordinates all parts of the CPU and memory access [1]</div><div class="ml">Mark Scheme</div><div class="mr"><span class="mc">✓</span><span class="mt">RAM: volatile; used for running programs</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">ROM: non-volatile; used for boot/firmware</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Fetch: control unit retrieves instruction from RAM</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Decode: control unit interprets instruction</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Execute: ALU performs operation</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Control unit coordinates process; program counter mentioned</span><span class="mp">[2]</span></div></div></div></div><div class="qc"><div class="qh"><div class="qn" style="background:#ffb800;color:#000;">Q04</div><div class="qtl">Networks Theory</div><div class="mk">9 marks</div></div><div class="qb"><p><strong>(a)</strong> Explain the difference between a LAN and a WAN. [2]</p>
+<p><strong>(b)</strong> Compare wired and wireless network connections. State two advantages of each. [4]</p>
+<p><strong>(c)</strong> Explain what is meant by a <strong>protocol</strong> and give two examples of protocols used on the internet. [3]</p><button class="tb" onclick="toggle(this,'t4')">&#9660; Show Answer / Mark Scheme</button><div class="ab" id="t4"><div class="al">Model Answer &amp; Mark Scheme</div><div class="ac" style="white-space:pre-wrap;">(a) LAN (Local Area Network):
+• Covers a small geographical area — typically one building or site [1]
+WAN (Wide Area Network):
+• Covers a large geographical area — can span countries or worldwide [1]
+• Example: the internet is the world's largest WAN
+
+(b) Wired connections:
+• Faster and more reliable data transfer speeds [1]
+• More secure — harder for attackers to intercept physical cables [1]
+
+Wireless connections:
+• Greater mobility — devices can move freely without physical connections [1]
+• Easier and cheaper to add new devices without running cables [1]
+
+(c) A protocol is a set of agreed rules that govern how data is transmitted and communicated between devices [1]
+Examples:
+• HTTP / HTTPS — rules for transferring web pages [1]
+• TCP/IP — rules for routing and delivering data packets across the internet [1]
+• (also acceptable: FTP, SMTP, POP3, SSH)</div><div class="ml">Mark Scheme</div><div class="mr"><span class="mc">✓</span><span class="mt">(a) LAN: small area; WAN: large area</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(b) Wired: 2 advantages (speed/reliability/security)</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(b) Wireless: 2 advantages (mobility/ease of setup)</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(c) Protocol defined as agreed rules for data transmission</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(c) Two correct protocol examples with brief description</span><span class="mp">[2]</span></div></div></div></div><div class="qc"><div class="qh"><div class="qn" style="background:#ffb800;color:#000;">Q05</div><div class="qtl">Compression & Sound File Size</div><div class="mk">8 marks</div></div><div class="qb"><p><strong>(a)</strong> Explain the difference between <strong>lossless</strong> and <strong>lossy</strong> compression. Give one example format for each. [4]</p>
+<p><strong>(b)</strong> A sound file is recorded at:</p>
+<ul><li>Sample rate: 44,100 Hz</li><li>Bit depth: 16 bits</li><li>Duration: 3 minutes</li><li>Channels: 2 (stereo)</li></ul>
+<p>Calculate the uncompressed file size in megabytes. Show all working. (1 MB = 1,048,576 bytes) [4]</p><button class="tb" onclick="toggle(this,'t5')">&#9660; Show Answer / Mark Scheme</button><div class="ab" id="t5"><div class="al">Model Answer &amp; Mark Scheme</div><div class="ac" style="white-space:pre-wrap;">(a) Lossless compression:
+• Reduces file size without losing any data — original can be perfectly reconstructed [1]
+• Example: PNG, ZIP, FLAC [1]
+
+Lossy compression:
+• Reduces file size by permanently removing some data (the least noticeable) [1]
+• Cannot perfectly reconstruct original; some quality is lost [1]
+• Example: JPEG, MP3 [1]  (max 4 marks)
+
+(b) File size calculation:
+Duration = 3 minutes = 3 × 60 = 180 seconds
+Samples per second per channel = 44,100
+Bits per sample = 16
+Channels = 2
+
+Total bits = 44,100 × 16 × 2 × 180
+           = 44,100 × 16 × 360
+           = 44,100 × 5,760
+           = 254,016,000 bits
+
+Total bytes = 254,016,000 ÷ 8 = 31,752,000 bytes
+
+MB = 31,752,000 ÷ 1,048,576 ≈ 30.3 MB</div><div class="ml">Mark Scheme</div><div class="mr"><span class="mc">✓</span><span class="mt">(a) Lossless: no data lost, reconstructible + example</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(a) Lossy: data permanently removed + example</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(b) 180 seconds calculated</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(b) Formula: 44100 × 16 × 2 × 180 bits</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(b) Convert to bytes (÷8) then MB (÷1,048,576); ~30.3 MB</span><span class="mp">[1]</span></div></div></div></div></div><script>function toggle(btn,id){var el=document.getElementById(id);el.classList.toggle("show");btn.textContent=el.classList.contains("show")?"▲ Hide Answer":"▼ Show Answer / Mark Scheme";}</script></div></body></html>

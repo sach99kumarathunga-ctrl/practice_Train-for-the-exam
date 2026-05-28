@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>File Handling — IGCSE CS Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050a0f;--surface:#0b1118;--card:#0e1520;--border:#1a2a3a;--border2:#1f3348;--text:#d4e8f5;--muted:#5a7a99;--mono:'JetBrains Mono',monospace;--sans:'DM Sans',sans-serif;--ac:#ffb800;--green:#00ff88;--amber:#ffb800;--red:#ff4466;--purple:#aa88ff;--cyan:#00d4ff;--code-bg:#060d14;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;padding-bottom:80px}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 28px;border-bottom:1px solid var(--border);background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100}
+.nav-back{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--cyan);text-decoration:none;text-transform:uppercase}
+.nav-tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1px}
+header{padding:44px 40px 32px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--surface) 0%,var(--bg) 100%);position:relative;overflow:hidden;border-top:3px solid var(--ac)}
+header::after{content:'PRACTICE';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:80px;font-weight:700;opacity:0.03;color:#fff;pointer-events:none}
+.h-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+header h1{font-family:var(--mono);font-size:clamp(20px,3.5vw,32px);font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px}
+header p{font-size:14px;color:var(--muted);max-width:600px;line-height:1.6;margin-bottom:16px}
+.header-pills{display:flex;gap:8px;flex-wrap:wrap}
+.hpill{font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:20px;letter-spacing:1px}
+.container{max-width:900px;margin:0 auto;padding:0 24px}
+.section-sep{margin:48px 0 20px;display:flex;align-items:center;gap:16px}
+.section-sep h2{font-family:var(--mono);font-size:12px;letter-spacing:3px;text-transform:uppercase;white-space:nowrap;color:var(--ac)}
+.section-sep::after{content:'';flex:1;height:1px;background:var(--border)}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:22px;overflow:hidden;transition:border-color 0.2s}
+.qcard:hover{border-color:var(--border2)}
+.qcard-top{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.qnum{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;white-space:nowrap;margin-top:2px;background:var(--ac);color:#000}
+.qtitle{font-size:15px;font-weight:600;color:#fff;line-height:1.4;flex:1}
+.marks{margin-left:auto;font-family:var(--mono);font-size:11px;white-space:nowrap;padding:3px 10px;border-radius:20px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:var(--cyan)}
+.qbody{padding:20px 22px}
+.qbody p{font-size:14px;color:var(--text);line-height:1.75;margin-bottom:10px}
+.qbody ul,.qbody ol{padding-left:22px;margin-bottom:12px}
+.qbody li{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:4px}
+.qbody strong{color:#fff;font-weight:600}
+.code-block{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.7;margin:12px 0;overflow-x:auto;white-space:pre}
+.trace-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+.trace-table th{background:var(--surface);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:1px;padding:8px 12px;border:1px solid var(--border);text-align:left}
+.trace-table td{padding:7px 12px;border:1px solid var(--border);font-family:var(--mono);font-size:13px;color:var(--text)}
+.trace-table td.blank{background:rgba(0,212,255,0.04);border:1px dashed var(--border2);min-width:80px}
+.note{background:rgba(255,184,0,0.06);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:12px 16px;margin:12px 0;font-size:13px;color:var(--text);line-height:1.6}
+.toggle-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;margin-right:10px;padding:8px 16px;border-radius:6px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:1px;cursor:pointer;transition:all 0.2s;text-transform:uppercase}
+.toggle-btn:hover,.toggle-btn.ms-btn{border-color:var(--green);color:var(--green)}
+.answer-block{display:none;margin-top:16px;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;animation:fadeIn 0.3s ease}
+.answer-block.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.ans-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-bottom:10px}
+.ans-code{font-family:var(--mono);font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto}
+.ms-row{display:flex;align-items:baseline;gap:10px;margin-bottom:7px;font-size:13px}
+.ms-check{color:var(--green);font-family:var(--mono);flex-shrink:0}
+.ms-text{color:var(--text);line-height:1.5}
+.ms-pts{color:var(--muted);font-family:var(--mono);font-size:11px;flex-shrink:0;margin-left:auto}
+.ms-label{font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;padding-top:12px;border-top:1px solid var(--border)}
+.ck{color:#00ff88}.ky{color:#ff9a3c}.kw{color:#61afef}.ks{color:#98c379}.kn{color:#e06c75}.km{color:#d19a66}
+@media(max-width:680px){header{padding:32px 20px 24px}.container{padding:0 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="nav-back" href="index.html">&#8592; IGCSE CS Hub</a>
+  <span class="nav-tag">PRACTICE QUESTIONS &mdash; EDEXCEL</span>
+</nav>
+<header>
+  <div class="h-eyebrow">Module 04 — Practice Questions</div>
+  <h1>File Handling — Practice Set</h1>
+  <p>OPEN, CLOSE, READ, WRITE, APPEND operations — exam-style questions covering sequential file access and real-world file programs.</p>
+  <div class="header-pills"><span class="hpill" style="background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.3);color:#ffb800;">File I/O</span><span class="hpill" style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);color:#00d4ff;">10 Questions</span><span class="hpill" style="background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.3);color:#00ff88;">Python</span></div>
+</header>
+<div class="container"><div class="section-sep"><h2>Section A — Reading & Writing Files</h2></div><div class="qcard"><div class="qcard-top"><div class="qnum" style="background:#ffb800;color:#000;">Q01</div><div class="qtitle">Write & Read Student Results</div><div class="marks">6 marks</div></div><div class="qbody"><p>A program saves student names and their test scores to a text file called <code>results.txt</code>, one entry per line in the format: <code>Name,Score</code></p>
+<p>Write a program that:</p>
+<ol><li>Opens the file for <strong>writing</strong></li>
+<li>Loops 4 times — each iteration inputs a name and score, writes them to the file</li>
+<li>Closes the file</li>
+<li>Opens the file for <strong>reading</strong> and prints each line</li></ol><button class="toggle-btn ms-btn" onclick="toggle(this,'f1')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="f1"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="ck"># Write phase</span>
+f = open(<span class="ks">"results.txt"</span>, <span class="ks">"w"</span>)
+<span class="kw">for</span> i <span class="kw">in</span> range(<span class="km">4</span>):
+    name = input(<span class="ks">"Name: "</span>)
+    score = input(<span class="ks">"Score: "</span>)
+    f.write(name + <span class="ks">","</span> + score + <span class="ks">"\n"</span>)
+f.close()
+
+<span class="ck"># Read phase</span>
+f = open(<span class="ks">"results.txt"</span>, <span class="ks">"r"</span>)
+<span class="kw">for</span> line <span class="kw">in</span> f:
+    <span class="kw">print</span>(line.strip())
+f.close()</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">File opened with open('results.txt','w')</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Loop 4 times with input for name and score</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">f.write(name+','+score+'\n') — comma separator and newline</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">File closed after writing; reopened with 'r'</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Reads and prints each line (strip() to remove \n)</span><span class="ms-pts">[1]</span></div></div></div></div><div class="qcard"><div class="qcard-top"><div class="qnum" style="background:#ffb800;color:#000;">Q02</div><div class="qtitle">Subject List with Append</div><div class="marks">6 marks</div></div><div class="qbody"><p>A school stores subject names in <code>subjects.txt</code> (one per line). A program should:</p>
+<ol><li>Read all subjects into a list</li>
+<li>Ask the user to enter a new subject</li>
+<li><strong>Append</strong> the new subject to the file</li>
+<li>Re-read the file and print a numbered list of all subjects</li></ol>
+<p>Explain why <code>"a"</code> mode is better than <code>"w"</code> mode for step 3. [2]</p><button class="toggle-btn ms-btn" onclick="toggle(this,'f2')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="f2"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="ck"># Step 1: read into list</span>
+subjects = []
+f = open(<span class="ks">"subjects.txt"</span>, <span class="ks">"r"</span>)
+<span class="kw">for</span> line <span class="kw">in</span> f:
+    subjects.append(line.strip())
+f.close()
+
+<span class="ck"># Step 2 & 3: input and append</span>
+new_subject = input(<span class="ks">"New subject: "</span>)
+f = open(<span class="ks">"subjects.txt"</span>, <span class="ks">"a"</span>)
+f.write(new_subject + <span class="ks">"\n"</span>)
+f.close()
+
+<span class="ck"># Step 4: re-read and print numbered</span>
+f = open(<span class="ks">"subjects.txt"</span>, <span class="ks">"r"</span>)
+<span class="kw">for</span> i, line <span class="kw">in</span> enumerate(f, <span class="km">1</span>):
+    <span class="kw">print</span>(str(i) + <span class="ks">". "</span> + line.strip())
+f.close()</div><div class="ans-code" style="white-space:pre-wrap;">"a" mode EXPLANATION mark scheme:
+• "w" mode overwrites/deletes existing content [1]
+• "a" mode adds to the end of the file without destroying existing data [1]</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">File read into list, each line stripped</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Append mode used: open('subjects.txt','a')</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">New subject written with newline</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Re-read and printed with number</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Explanation: w destroys, a preserves existing content</span><span class="ms-pts">[2]</span></div></div></div></div><div class="section-sep"><h2>Section B — File Processing</h2></div><div class="qcard"><div class="qcard-top"><div class="qnum" style="background:#ffb800;color:#000;">Q03</div><div class="qtitle">Inventory Stock Calculator</div><div class="marks">6 marks</div></div><div class="qbody"><p>A CSV file <code>inventory.txt</code> stores product data:</p>
+<div class="code-block">Apple,1.20,50
+Banana,0.40,120
+Cherry,3.50,30
+Date,5.00,15</div>
+<p>Each line contains: <strong>product name, price (£), quantity in stock</strong></p>
+<p>Write a program that reads the file and:</p>
+<ol><li>Outputs each product with its total stock value (price × quantity)</li>
+<li>Outputs the product with the <strong>highest total value</strong></li>
+<li>Outputs the <strong>grand total</strong> of all stock values</li></ol><button class="toggle-btn ms-btn" onclick="toggle(this,'f3')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="f3"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="ky">best_name</span> = <span class="ks">""</span>
+best_val = <span class="km">0.0</span>
+grand = <span class="km">0.0</span>
+
+f = open(<span class="ks">"inventory.txt"</span>, <span class="ks">"r"</span>)
+<span class="kw">for</span> line <span class="kw">in</span> f:
+    parts = line.strip().split(<span class="ks">","</span>)
+    name = parts[<span class="km">0</span>]
+    price = float(parts[<span class="km">1</span>])
+    qty = int(parts[<span class="km">2</span>])
+    val = price * qty
+    <span class="kw">print</span>(name, <span class="ks">"£"</span> + str(round(val,<span class="km">2</span>)))
+    grand = grand + val
+    <span class="kw">if</span> val > best_val:
+        best_val = val
+        best_name = name
+f.close()
+<span class="kw">print</span>(<span class="ks">"Best:"</span>, best_name, <span class="ks">"£"</span> + str(round(best_val,<span class="km">2</span>)))
+<span class="kw">print</span>(<span class="ks">"Grand total: £"</span> + str(round(grand,<span class="km">2</span>)))</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">File opened, each line split by comma</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Price and qty correctly converted (float/int)</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">val = price*qty computed and printed</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Grand total accumulated correctly</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Best product tracked with comparison</span><span class="ms-pts">[2]</span></div></div></div></div><div class="qcard"><div class="qcard-top"><div class="qnum" style="background:#ffb800;color:#000;">Q04</div><div class="qtitle">File Handling Theory</div><div class="marks">8 marks</div></div><div class="qbody"><p><strong>(a)</strong> Explain what happens when a file is opened in <code>"w"</code> mode if the file does not exist. [1]</p>
+<p><strong>(b)</strong> Explain the difference between reading a file line by line and reading the entire file at once using <code>.read()</code>. Give one advantage of each approach. [4]</p>
+<p><strong>(c)</strong> A file <code>log.txt</code> records errors. Write a procedure that opens the file in append mode, writes a given error message with a timestamp (use <code>"2024-06-10 09:30"</code> as the timestamp), and closes the file. [3]</p><button class="toggle-btn ms-btn" onclick="toggle(this,'f4')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="f4"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code" style="white-space:pre-wrap;">(a) The file is created automatically (a new empty file is created). [1]
+
+(b) Line by line (.readline() / for loop):
+• Advantage: memory efficient — only one line held in RAM at a time; suitable for large files [1]
+• Method: for line in f: / f.readline()
+
+Read all at once (.read()):
+• Advantage: simpler code when you need the whole content as one string [1]
+• Method: content = f.read()
+• Disadvantage: uses more memory for large files [1 extra context]
+Max 2 marks for explanations + 1 mark each advantage = 4 marks total
+
+(c) Code:</div><div class="ans-code"><span class="kw">def</span> <span class="ky">log_error</span>(message):
+    f = open(<span class="ks">"log.txt"</span>, <span class="ks">"a"</span>)
+    f.write(<span class="ks">"2024-06-10 09:30 — "</span> + message + <span class="ks">"\n"</span>)
+    f.close()</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">(a) File is created if it doesn't exist</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">(b) Line-by-line: explanation + advantage</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">(b) Read all at once: explanation + advantage</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">(c) Opens in 'a' mode, writes message with timestamp + newline, closes</span><span class="ms-pts">[3]</span></div></div></div></div>
+</div>
+<script>
+function toggle(btn,id){var el=document.getElementById(id);el.classList.toggle('show');btn.textContent=el.classList.contains('show')?'▲ Hide Answer':'▼ Show Answer / Mark Scheme';}
+</script>
+</div></body></html>

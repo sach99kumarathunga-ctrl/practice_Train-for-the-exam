@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programming Practice — IGCSE CS Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050a0f;--surface:#0b1118;--card:#0e1520;--card2:#121c28;
+  --border:#1a2a3a;--border2:#1f3348;
+  --text:#d4e8f5;--muted:#5a7a99;--muted2:#3a5a77;
+  --mono:'JetBrains Mono',monospace;--sans:'DM Sans',sans-serif;
+  --ac:#00d4ff;
+  --green:#00ff88;--amber:#ffb800;--red:#ff4466;--purple:#aa88ff;--cyan:#00d4ff;
+  --code-bg:#060d14;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;padding-bottom:80px}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 28px;border-bottom:1px solid var(--border);background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100}
+.nav-back{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--cyan);text-decoration:none;text-transform:uppercase}
+.nav-tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1px}
+header{padding:44px 40px 32px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--surface) 0%,var(--bg) 100%);position:relative;overflow:hidden;border-top:3px solid var(--ac)}
+header::after{content:'PRACTICE';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:80px;font-weight:700;opacity:0.03;color:#fff;pointer-events:none}
+.h-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+header h1{font-family:var(--mono);font-size:clamp(20px,3.5vw,32px);font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px}
+header p{font-size:14px;color:var(--muted);max-width:600px;line-height:1.6;margin-bottom:16px}
+.header-pills{display:flex;gap:8px;flex-wrap:wrap}
+.hpill{font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:20px;letter-spacing:1px}
+.container{max-width:900px;margin:0 auto;padding:0 24px}
+.section-sep{margin:48px 0 20px;display:flex;align-items:center;gap:16px}
+.section-sep h2{font-family:var(--mono);font-size:12px;letter-spacing:3px;text-transform:uppercase;white-space:nowrap;color:var(--ac)}
+.section-sep::after{content:'';flex:1;height:1px;background:var(--border)}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:22px;overflow:hidden;transition:border-color 0.2s}
+.qcard:hover{border-color:var(--border2)}
+.qcard-top{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.qnum{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;white-space:nowrap;margin-top:2px;background:var(--ac);color:#000}
+.qtitle{font-size:15px;font-weight:600;color:#fff;line-height:1.4;flex:1}
+.marks{margin-left:auto;font-family:var(--mono);font-size:11px;white-space:nowrap;padding:3px 10px;border-radius:20px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:var(--cyan)}
+.qbody{padding:20px 22px}
+.qbody p{font-size:14px;color:var(--text);line-height:1.75;margin-bottom:10px}
+.qbody ul,.qbody ol{padding-left:22px;margin-bottom:12px}
+.qbody li{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:4px}
+.qbody strong{color:#fff;font-weight:600}
+.code-block{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.7;margin:12px 0;overflow-x:auto;white-space:pre}
+.trace-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+.trace-table th{background:var(--surface);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:1px;padding:8px 12px;border:1px solid var(--border);text-align:left}
+.trace-table td{padding:7px 12px;border:1px solid var(--border);font-family:var(--mono);font-size:13px;color:var(--text)}
+.trace-table td.blank{background:rgba(0,212,255,0.04);border:1px dashed var(--border2);min-width:80px}
+.note{background:rgba(255,184,0,0.06);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:12px 16px;margin:12px 0;font-size:13px;color:var(--text);line-height:1.6}
+.toggle-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;margin-right:10px;padding:8px 16px;border-radius:6px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:1px;cursor:pointer;transition:all 0.2s;text-transform:uppercase}
+.toggle-btn:hover{border-color:var(--ac);color:var(--ac)}
+.toggle-btn.ms-btn{border-color:var(--green);color:var(--green)}
+.answer-block{display:none;margin-top:16px;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;animation:fadeIn 0.3s ease}
+.answer-block.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.ans-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-bottom:10px}
+.ans-code{font-family:var(--mono);font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto}
+.ms-row{display:flex;align-items:baseline;gap:10px;margin-bottom:7px;font-size:13px}
+.ms-check{color:var(--green);font-family:var(--mono);flex-shrink:0}
+.ms-text{color:var(--text);line-height:1.5}
+.ms-pts{color:var(--muted);font-family:var(--mono);font-size:11px;flex-shrink:0;margin-left:auto}
+.ms-label{font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;padding-top:12px;border-top:1px solid var(--border)}
+.ck{color:#00ff88}.ky{color:#ff9a3c}.kw{color:#61afef}.ks{color:#98c379}.kn{color:#e06c75}.km{color:#d19a66}
+@media(max-width:680px){header{padding:32px 20px 24px}.container{padding:0 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="nav-back" href="index.html">&#8592; IGCSE CS Hub</a>
+  <span class="nav-tag">PRACTICE QUESTIONS &mdash; EDEXCEL</span>
+</nav>
+<header>
+  <div class="h-eyebrow">Module 01 — Practice Questions</div>
+  <h1>Programming Techniques — Practice Set</h1>
+  <p>Original IGCSE-style programming questions covering loops, conditions, functions, and algorithms. Each question mirrors Edexcel difficulty and mark allocation.</p>
+  <div class="header-pills"><span class="hpill" style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);color:#00d4ff;">Python 3</span><span class="hpill" style="background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.3);color:#00ff88;">Pseudocode</span><span class="hpill" style="background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.3);color:#ffb800;">12 Questions</span></div>
+</header>
+<div class="container">
+<div class="section-sep"><h2>Section A — Foundations</h2></div>
+<div class="qcard">
+  <div class="qcard-top">
+    <div class="qnum" style="background:#00d4ff;color:#000;">Q01</div>
+    <div class="qtitle">Café Loyalty Points</div>
+    <div class="marks">6 marks</div>
+  </div>
+  <div class="qbody">
+    <p>A café uses a loyalty card scheme. Every time a customer buys a drink, they earn points:</p>
+<ul>
+<li>Regular drink: <strong>5 points</strong></li>
+<li>Large drink: <strong>8 points</strong></li>
+<li>A customer gets a <strong>free drink voucher</strong> when they reach <strong>50 points</strong></li>
+</ul>
+<p>Write a program that:</p>
+<ol>
+<li>Asks the user how many regular and large drinks they bought</li>
+<li>Calculates the total points earned</li>
+<li>Outputs whether they have earned a voucher</li>
+<li>If they have not earned a voucher, outputs how many more points they need</li>
+</ol>
+<div class="note"><strong>Example output (regular=4, large=2):</strong><br>
+Points earned: 36<br>
+You need 14 more points for a free drink.</div><button class="toggle-btn ms-btn" onclick="toggle(this,'a1')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="a1"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="ky">regular</span> = int(input(<span class="ks">"Regular drinks: "</span>))
+<span class="ky">large</span> = int(input(<span class="ks">"Large drinks: "</span>))
+<span class="ky">points</span> = (regular * 5) + (large * 8)
+<span class="kw">print</span>(<span class="ks">"Points earned:"</span>, points)
+<span class="kw">if</span> points >= 50:
+    <span class="kw">print</span>(<span class="ks">"You earned a free drink voucher!"</span>)
+<span class="kw">else</span>:
+    <span class="kw">print</span>(<span class="ks">"You need"</span>, 50 - points, <span class="ks">"more points for a free drink."</span>)</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Correct input for regular and large drinks using int(input(...))</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Points formula: (regular*5)+(large*8)</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Correct IF/ELSE comparing points to 50</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Correct output for both branches including subtraction for shortfall</span><span class="ms-pts">[2]</span></div></div>
+  </div>
+</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <div class="qnum" style="background:#00d4ff;color:#000;">Q02</div>
+    <div class="qtitle">Two-Dice Game</div>
+    <div class="marks">6 marks</div>
+  </div>
+  <div class="qbody">
+    <p>A program simulates rolling two dice. The rules are:</p>
+<ul>
+<li>Each die shows a random integer from 1 to 6</li>
+<li>If both dice show the same number, it is a <strong>double</strong> — the player scores <strong>double</strong> the sum</li>
+<li>Otherwise the player scores the <strong>sum</strong> of the two dice</li>
+<li>The program runs for <strong>5 rounds</strong> and outputs the total score</li>
+</ul>
+<p>Complete the program below:</p>
+<div class="code-block"><span class="kn">import</span> random
+ROUNDS = 5
+total = ___
+<span class="kw">for</span> i <span class="kw">in</span> range(___):
+    die1 = random.randint(___, ___)
+    die2 = ___
+    <span class="kw">if</span> ___:
+        score = ___
+        <span class="kw">print</span>(<span class="ks">"Double!"</span>, score)
+    <span class="kw">else</span>:
+        score = ___
+        <span class="kw">print</span>(<span class="ks">"Roll:"</span>, die1, die2, <span class="ks">"Score:"</span>, score)
+    total = ___
+<span class="kw">print</span>(<span class="ks">"Total:"</span>, total)</div><button class="toggle-btn ms-btn" onclick="toggle(this,'a2')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="a2"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="kn">import</span> random
+ROUNDS = 5
+total = <span class="km">0</span>
+<span class="kw">for</span> i <span class="kw">in</span> range(ROUNDS):
+    die1 = random.randint(<span class="km">1</span>, <span class="km">6</span>)
+    die2 = random.randint(<span class="km">1</span>, <span class="km">6</span>)
+    <span class="kw">if</span> die1 == die2:
+        score = (die1 + die2) * <span class="km">2</span>
+        <span class="kw">print</span>(<span class="ks">"Double!"</span>, score)
+    <span class="kw">else</span>:
+        score = die1 + die2
+        <span class="kw">print</span>(<span class="ks">"Roll:"</span>, die1, die2, <span class="ks">"Score:"</span>, score)
+    total = total + score
+<span class="kw">print</span>(<span class="ks">"Total:"</span>, total)</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">total = 0 initialised before loop</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">range(ROUNDS) used correctly</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">random.randint(1,6) for both dice</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Correct double condition: die1 == die2</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Double score: (die1+die2)*2</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">total updated: total = total + score</span><span class="ms-pts">[1]</span></div></div>
+  </div>
+</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <div class="qnum" style="background:#00d4ff;color:#000;">Q03</div>
+    <div class="qtitle">Grade Calculator Function</div>
+    <div class="marks">6 marks</div>
+  </div>
+  <div class="qbody">
+    <p>Write a <strong>function</strong> called <code>grade(score)</code> that takes a numerical score (0–100) and returns a grade letter according to this table:</p>
+<table class="trace-table"><thead><tr><th>Score</th><th>Grade</th></tr></thead>
+<tbody>
+<tr><td>80–100</td><td>A*</td></tr>
+<tr><td>65–79</td><td>A</td></tr>
+<tr><td>50–64</td><td>B</td></tr>
+<tr><td>35–49</td><td>C</td></tr>
+<tr><td>Below 35</td><td>U</td></tr>
+</tbody></table>
+<p>Then write a <strong>main program</strong> that:</p>
+<ul>
+<li>Asks the user to enter 5 scores</li>
+<li>Calls the function for each and prints the grade</li>
+<li>Outputs how many grades were A* or A</li>
+</ul><button class="toggle-btn ms-btn" onclick="toggle(this,'a3')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="a3"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="kw">def</span> <span class="ky">grade</span>(score):
+    <span class="kw">if</span> score >= <span class="km">80</span>:
+        <span class="kw">return</span> <span class="ks">"A*"</span>
+    <span class="kw">elif</span> score >= <span class="km">65</span>:
+        <span class="kw">return</span> <span class="ks">"A"</span>
+    <span class="kw">elif</span> score >= <span class="km">50</span>:
+        <span class="kw">return</span> <span class="ks">"B"</span>
+    <span class="kw">elif</span> score >= <span class="km">35</span>:
+        <span class="kw">return</span> <span class="ks">"C"</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="ks">"U"</span>
+
+high = <span class="km">0</span>
+<span class="kw">for</span> i <span class="kw">in</span> range(<span class="km">5</span>):
+    s = int(input(<span class="ks">"Score: "</span>))
+    g = grade(s)
+    <span class="kw">print</span>(<span class="ks">"Grade:"</span>, g)
+    <span class="kw">if</span> g == <span class="ks">"A*"</span> <span class="kw">or</span> g == <span class="ks">"A"</span>:
+        high = high + <span class="km">1</span>
+<span class="kw">print</span>(<span class="ks">"High grades:"</span>, high)</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Function defined with correct parameter</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">All 5 grade boundaries correct using elif chain</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Function returns correct string in each branch</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Loop runs 5 times, calls grade() and prints result</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Counter for A*/A incremented and output correctly</span><span class="ms-pts">[1]</span></div></div>
+  </div>
+</div><div class="section-sep"><h2>Section B — Applied Problems</h2></div>
+<div class="qcard">
+  <div class="qcard-top">
+    <div class="qnum" style="background:#00d4ff;color:#000;">Q04</div>
+    <div class="qtitle">Parking Charge Calculator</div>
+    <div class="marks">6 marks</div>
+  </div>
+  <div class="qbody">
+    <p>A parking system charges vehicles as follows:</p>
+<ul>
+<li>First 2 hours: <strong>£2.00/hour</strong></li>
+<li>Next 3 hours (hours 3–5): <strong>£1.50/hour</strong></li>
+<li>Any additional hours (6+): <strong>£1.00/hour</strong></li>
+<li>Maximum daily charge: <strong>£10.00</strong></li>
+</ul>
+<p>Write a program that inputs hours parked (a positive integer) and outputs the charge. Use a <strong>function</strong> <code>calc_charge(hours)</code>.</p>
+<div class="note"><strong>Test data:</strong> 1hr → £2.00 &nbsp;|&nbsp; 3hrs → £5.50 &nbsp;|&nbsp; 7hrs → £9.00 &nbsp;|&nbsp; 10hrs → £10.00</div><button class="toggle-btn ms-btn" onclick="toggle(this,'a4')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="a4"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="kw">def</span> <span class="ky">calc_charge</span>(hours):
+    charge = <span class="km">0.0</span>
+    <span class="kw">if</span> hours <= <span class="km">2</span>:
+        charge = hours * <span class="km">2.0</span>
+    <span class="kw">elif</span> hours <= <span class="km">5</span>:
+        charge = (<span class="km">2</span> * <span class="km">2.0</span>) + ((hours - <span class="km">2</span>) * <span class="km">1.5</span>)
+    <span class="kw">else</span>:
+        charge = (<span class="km">2</span> * <span class="km">2.0</span>) + (<span class="km">3</span> * <span class="km">1.5</span>) + ((hours - <span class="km">5</span>) * <span class="km">1.0</span>)
+    <span class="kw">if</span> charge > <span class="km">10.0</span>:
+        charge = <span class="km">10.0</span>
+    <span class="kw">return</span> charge
+
+hours = int(input(<span class="ks">"Hours parked: "</span>))
+<span class="kw">print</span>(<span class="ks">"Charge: £"</span>, calc_charge(hours), sep=<span class="ks">""</span>)</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Correct first tier: hours<=2 at £2/hr</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Correct second tier: hours 3-5 adds £1.50/hr onto £4.00 base</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Correct third tier: adds £1.00/hr beyond hour 5</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Cap applied: charge capped at £10.00</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Function returns value; main program calls it and prints with £</span><span class="ms-pts">[1]</span></div></div>
+  </div>
+</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <div class="qnum" style="background:#00d4ff;color:#000;">Q05</div>
+    <div class="qtitle">Student Score Analysis</div>
+    <div class="marks">6 marks</div>
+  </div>
+  <div class="qbody">
+    <p>A teacher stores student test scores in a list. Write a program with <strong>three separate functions</strong>:</p>
+<ul>
+<li><code>get_scores(n)</code> — inputs <code>n</code> scores from the user, validates each is 0–100, returns the list</li>
+<li><code>average(scores)</code> — returns the mean as a float (2 decimal places when printed)</li>
+<li><code>above_average(scores, avg)</code> — returns a new list of scores strictly above the average</li>
+</ul>
+<p>The main program asks for how many students, calls all three functions and outputs the average and the list of above-average scores.</p><button class="toggle-btn ms-btn" onclick="toggle(this,'a5')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="a5"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="kw">def</span> <span class="ky">get_scores</span>(n):
+    scores = []
+    <span class="kw">for</span> i <span class="kw">in</span> range(n):
+        s = int(input(<span class="ks">"Score: "</span>))
+        <span class="kw">while</span> s < <span class="km">0</span> <span class="kw">or</span> s > <span class="km">100</span>:
+            <span class="kw">print</span>(<span class="ks">"Invalid — enter 0 to 100"</span>)
+            s = int(input(<span class="ks">"Score: "</span>))
+        scores.append(s)
+    <span class="kw">return</span> scores
+
+<span class="kw">def</span> <span class="ky">average</span>(scores):
+    <span class="kw">return</span> sum(scores) / len(scores)
+
+<span class="kw">def</span> <span class="ky">above_average</span>(scores, avg):
+    result = []
+    <span class="kw">for</span> s <span class="kw">in</span> scores:
+        <span class="kw">if</span> s > avg:
+            result.append(s)
+    <span class="kw">return</span> result
+
+n = int(input(<span class="ks">"Number of students: "</span>))
+scores = get_scores(n)
+avg = average(scores)
+<span class="kw">print</span>(<span class="ks">"Average:"</span>, round(avg, <span class="km">2</span>))
+<span class="kw">print</span>(<span class="ks">"Above average:"</span>, above_average(scores, avg))</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">get_scores: loop n times, appends to list and returns it</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Validation loop (WHILE) with correct condition 0–100</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">average: sum/len (or manual total/count) returned</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">above_average: loops list, checks >avg, returns new list</span><span class="ms-pts">[2]</span></div></div>
+  </div>
+</div>
+</div>
+<script>
+function toggle(btn, id){
+  var el = document.getElementById(id);
+  el.classList.toggle('show');
+  btn.textContent = el.classList.contains('show') ? '▲ Hide Answer' : '▼ Show Answer / Mark Scheme';
+}
+</script>
+</div>
+</body>
+</html>

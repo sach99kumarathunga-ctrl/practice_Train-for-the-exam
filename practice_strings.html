@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strings & Text Processing — IGCSE CS Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050a0f;--surface:#0b1118;--card:#0e1520;--card2:#121c28;--border:#1a2a3a;--border2:#1f3348;--text:#d4e8f5;--muted:#5a7a99;--mono:'JetBrains Mono',monospace;--sans:'DM Sans',sans-serif;--ac:#00ff88;--green:#00ff88;--amber:#ffb800;--red:#ff4466;--purple:#aa88ff;--cyan:#00d4ff;--code-bg:#060d14;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;padding-bottom:80px}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 28px;border-bottom:1px solid var(--border);background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100}
+.nav-back{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--cyan);text-decoration:none;text-transform:uppercase}
+.nav-tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1px}
+header{padding:44px 40px 32px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--surface) 0%,var(--bg) 100%);position:relative;overflow:hidden;border-top:3px solid var(--ac)}
+header::after{content:'PRACTICE';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:80px;font-weight:700;opacity:0.03;color:#fff;pointer-events:none}
+.h-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+header h1{font-family:var(--mono);font-size:clamp(20px,3.5vw,32px);font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px}
+header p{font-size:14px;color:var(--muted);max-width:600px;line-height:1.6;margin-bottom:16px}
+.header-pills{display:flex;gap:8px;flex-wrap:wrap}
+.hpill{font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:20px;letter-spacing:1px}
+.container{max-width:900px;margin:0 auto;padding:0 24px}
+.section-sep{margin:48px 0 20px;display:flex;align-items:center;gap:16px}
+.section-sep h2{font-family:var(--mono);font-size:12px;letter-spacing:3px;text-transform:uppercase;white-space:nowrap;color:var(--ac)}
+.section-sep::after{content:'';flex:1;height:1px;background:var(--border)}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:22px;overflow:hidden;transition:border-color 0.2s}
+.qcard:hover{border-color:var(--border2)}
+.qcard-top{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.qnum{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;white-space:nowrap;margin-top:2px;background:var(--ac);color:#000}
+.qtitle{font-size:15px;font-weight:600;color:#fff;line-height:1.4;flex:1}
+.marks{margin-left:auto;font-family:var(--mono);font-size:11px;white-space:nowrap;padding:3px 10px;border-radius:20px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:var(--cyan)}
+.qbody{padding:20px 22px}
+.qbody p{font-size:14px;color:var(--text);line-height:1.75;margin-bottom:10px}
+.qbody ul,.qbody ol{padding-left:22px;margin-bottom:12px}
+.qbody li{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:4px}
+.qbody strong{color:#fff;font-weight:600}
+.code-block{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.7;margin:12px 0;overflow-x:auto;white-space:pre}
+.trace-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+.trace-table th{background:var(--surface);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:1px;padding:8px 12px;border:1px solid var(--border);text-align:left}
+.trace-table td{padding:7px 12px;border:1px solid var(--border);font-family:var(--mono);font-size:13px;color:var(--text)}
+.trace-table td.blank{background:rgba(0,212,255,0.04);border:1px dashed var(--border2);min-width:80px}
+.note{background:rgba(255,184,0,0.06);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:12px 16px;margin:12px 0;font-size:13px;color:var(--text);line-height:1.6}
+.toggle-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;margin-right:10px;padding:8px 16px;border-radius:6px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:1px;cursor:pointer;transition:all 0.2s;text-transform:uppercase}
+.toggle-btn:hover{border-color:var(--ac);color:var(--ac)}
+.toggle-btn.ms-btn{border-color:var(--green);color:var(--green)}
+.answer-block{display:none;margin-top:16px;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;animation:fadeIn 0.3s ease}
+.answer-block.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.ans-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-bottom:10px}
+.ans-code{font-family:var(--mono);font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto}
+.ms-row{display:flex;align-items:baseline;gap:10px;margin-bottom:7px;font-size:13px}
+.ms-check{color:var(--green);font-family:var(--mono);flex-shrink:0}
+.ms-text{color:var(--text);line-height:1.5}
+.ms-pts{color:var(--muted);font-family:var(--mono);font-size:11px;flex-shrink:0;margin-left:auto}
+.ms-label{font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;padding-top:12px;border-top:1px solid var(--border)}
+.ck{color:#00ff88}.ky{color:#ff9a3c}.kw{color:#61afef}.ks{color:#98c379}.kn{color:#e06c75}.km{color:#d19a66}
+@media(max-width:680px){header{padding:32px 20px 24px}.container{padding:0 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="nav-back" href="index.html">&#8592; IGCSE CS Hub</a>
+  <span class="nav-tag">PRACTICE QUESTIONS &mdash; EDEXCEL</span>
+</nav>
+<header>
+  <div class="h-eyebrow">Module 02 — Practice Questions</div>
+  <h1>Strings &amp; Text Processing — Practice Set</h1>
+  <p>String operations, concatenation, slicing, LEN, MID, LEFT, RIGHT, ASC, CHR — exam-style questions at IGCSE Edexcel standard.</p>
+  <div class="header-pills"><span class="hpill" style="background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.3);color:#00ff88;">String Ops</span><span class="hpill" style="background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.3);color:#ffb800;">10 Questions</span><span class="hpill" style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);color:#00d4ff;">Python 3</span></div>
+</header>
+<div class="container"><div class="section-sep"><h2>Section A — String Fundamentals</h2></div><div class="qcard"><div class="qcard-top"><div class="qnum" style="background:#00ff88;color:#000;">Q01</div><div class="qtitle">Split a Full Name</div><div class="marks">4 marks</div></div><div class="qbody"><p>A program reads a person's full name as one string (e.g. <code>"Amara Singh"</code>).</p>
+<p>Write code that:</p>
+<ol><li>Finds the position of the space character in the name</li>
+<li>Extracts the first name (everything before the space)</li>
+<li>Extracts the surname (everything after the space)</li>
+<li>Outputs: <code>Hello, Amara! Your surname is Singh.</code></li></ol>
+<div class="note"><strong>Edexcel Note:</strong> You may use Python string methods or pseudocode MID/LEFT/RIGHT functions.</div><button class="toggle-btn ms-btn" onclick="toggle(this,'s1')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="s1"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="ky">full_name</span> = input(<span class="ks">"Enter full name: "</span>)
+space_pos = full_name.index(<span class="ks">" "</span>)
+first = full_name[:space_pos]
+surname = full_name[space_pos+<span class="km">1</span>:]
+<span class="kw">print</span>(<span class="ks">"Hello,"</span>, first + <span class="ks">"!"</span>, <span class="ks">"Your surname is"</span>, surname + <span class="ks">"."</span>)</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Uses .index(' ') or .find(' ') to locate space position</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Correctly slices first name: [:space_pos]</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Correctly slices surname: [space_pos+1:]</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Output matches required format with concatenation</span><span class="ms-pts">[1]</span></div></div></div></div><div class="qcard"><div class="qcard-top"><div class="qnum" style="background:#00ff88;color:#000;">Q02</div><div class="qtitle">Username Validator</div><div class="marks">4 marks</div></div><div class="qbody"><p>A username policy states:</p>
+<ul><li>Must be <strong>6–12 characters</strong> long</li>
+<li>Must start with a <strong>letter</strong> (A–Z or a–z)</li>
+<li>Must contain <strong>no spaces</strong></li></ul>
+<p>Write a function <code>validate_username(username)</code> that returns <code>True</code> if all rules are met, <code>False</code> otherwise. Test it with three different inputs and print the result.</p><button class="toggle-btn ms-btn" onclick="toggle(this,'s2')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="s2"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="kw">def</span> <span class="ky">validate_username</span>(username):
+    <span class="kw">if</span> len(username) < <span class="km">6</span> <span class="kw">or</span> len(username) > <span class="km">12</span>:
+        <span class="kw">return</span> <span class="ck">False</span>
+    <span class="kw">if</span> <span class="kw">not</span> username[<span class="km">0</span>].isalpha():
+        <span class="kw">return</span> <span class="ck">False</span>
+    <span class="kw">if</span> <span class="ks">" "</span> <span class="kw">in</span> username:
+        <span class="kw">return</span> <span class="ck">False</span>
+    <span class="kw">return</span> <span class="ck">True</span>
+
+<span class="kw">print</span>(validate_username(<span class="ks">"Alice7"</span>))   <span class="ck"># True</span>
+<span class="kw">print</span>(validate_username(<span class="ks">"hi"</span>))       <span class="ck"># False — too short</span>
+<span class="kw">print</span>(validate_username(<span class="ks">"1badstart"</span>)) <span class="ck"># False — starts with digit</span></div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Length check: len < 6 or len > 12 → False</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">First character check: username[0].isalpha() → False if not letter</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Space check: ' ' in username → False</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Returns True only if all checks pass; tested with 3 examples</span><span class="ms-pts">[1]</span></div></div></div></div><div class="qcard"><div class="qcard-top"><div class="qnum" style="background:#00ff88;color:#000;">Q03</div><div class="qtitle">Vowel Encoder</div><div class="marks">5 marks</div></div><div class="qbody"><p>A message encoder replaces every vowel (a, e, i, o, u — upper or lower case) with an asterisk <code>*</code>.</p>
+<p>Write a function <code>encode(text)</code> that returns the encoded string. Then write the main program that inputs a sentence, encodes it and outputs the result.</p>
+<div class="note"><strong>Example:</strong> "Hello World" → "H*ll* W*rld"</div><button class="toggle-btn ms-btn" onclick="toggle(this,'s3')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="s3"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="kw">def</span> <span class="ky">encode</span>(text):
+    vowels = <span class="ks">"aeiouAEIOU"</span>
+    result = <span class="ks">""</span>
+    <span class="kw">for</span> ch <span class="kw">in</span> text:
+        <span class="kw">if</span> ch <span class="kw">in</span> vowels:
+            result = result + <span class="ks">"*"</span>
+        <span class="kw">else</span>:
+            result = result + ch
+    <span class="kw">return</span> result
+
+msg = input(<span class="ks">"Enter message: "</span>)
+<span class="kw">print</span>(encode(msg))</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">VOWELS string defined including uppercase</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">FOR loop iterates character by character through text</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">IF ch in vowels replaces with *, ELSE appends original character</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Function returns result; main program inputs and prints</span><span class="ms-pts">[1]</span></div></div></div></div><div class="section-sep"><h2>Section B — Character Codes &amp; Manipulation</h2></div><div class="qcard"><div class="qcard-top"><div class="qnum" style="background:#00ff88;color:#000;">Q04</div><div class="qtitle">Caesar Cipher with ASCII</div><div class="marks">6 marks</div></div><div class="qbody"><p>Using ASCII values, write a program that implements a simple <strong>Caesar cipher</strong> with a shift of 3:</p>
+<ul><li>Each uppercase letter A–Z is shifted forward by 3 (wrapping: Z → C)</li>
+<li>Lowercase letters are shifted separately (a–z)</li>
+<li>Spaces and other characters are left unchanged</li></ul>
+<p>Write a function <code>caesar(text, shift)</code> and encrypt the message <code>"Attack at Dawn"</code>.</p><button class="toggle-btn ms-btn" onclick="toggle(this,'s4')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="s4"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="kw">def</span> <span class="ky">caesar</span>(text, shift):
+    result = <span class="ks">""</span>
+    <span class="kw">for</span> ch <span class="kw">in</span> text:
+        <span class="kw">if</span> ch.isupper():
+            result += chr((ord(ch) - ord(<span class="ks">"A"</span>) + shift) % <span class="km">26</span> + ord(<span class="ks">"A"</span>))
+        <span class="kw">elif</span> ch.islower():
+            result += chr((ord(ch) - ord(<span class="ks">"a"</span>) + shift) % <span class="km">26</span> + ord(<span class="ks">"a"</span>))
+        <span class="kw">else</span>:
+            result += ch
+    <span class="kw">return</span> result
+
+<span class="kw">print</span>(caesar(<span class="ks">"Attack at Dawn"</span>, <span class="km">3</span>))
+<span class="ck"># Output: Dwwdfn dw Gdzq</span></div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Uses ord() and chr() correctly for character conversion</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Uppercase formula: (ord(ch)-ord('A')+shift)%26 + ord('A')</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Lowercase handled separately with ord('a') base</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Non-letters passed through unchanged; wrap-around via %26</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Correct output: Dwwdfn dw Gdzq</span><span class="ms-pts">[1]</span></div></div></div></div><div class="qcard"><div class="qcard-top"><div class="qnum" style="background:#00ff88;color:#000;">Q05</div><div class="qtitle">Sentence Statistics</div><div class="marks">6 marks</div></div><div class="qbody"><p>A program reads a multi-word sentence and counts:</p>
+<ul><li>The total number of characters (excluding spaces)</li>
+<li>The number of words</li>
+<li>The longest word and its length</li></ul>
+<p>Write the complete program. You may use <code>.split()</code> to separate words.</p>
+<div class="note"><strong>Test:</strong> "The quick brown fox" → chars=15, words=4, longest=quick (5)</div><button class="toggle-btn ms-btn" onclick="toggle(this,'s5')">&#9660; Show Answer / Mark Scheme</button><div class="answer-block" id="s5"><div class="ans-label">Model Answer &amp; Mark Scheme</div><div class="ans-code"><span class="ky">sentence</span> = input(<span class="ks">"Enter sentence: "</span>)
+words = sentence.split()
+char_count = <span class="km">0</span>
+longest = <span class="ks">""</span>
+<span class="kw">for</span> word <span class="kw">in</span> words:
+    char_count = char_count + len(word)
+    <span class="kw">if</span> len(word) > len(longest):
+        longest = word
+<span class="kw">print</span>(<span class="ks">"Characters (no spaces):"</span>, char_count)
+<span class="kw">print</span>(<span class="ks">"Words:"</span>, len(words))
+<span class="kw">print</span>(<span class="ks">"Longest word:"</span>, longest, <span class="ks">"("</span> + str(len(longest)) + <span class="ks">")"</span>)</div><div class="ms-label">Mark Scheme</div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Correctly splits sentence using .split()</span><span class="ms-pts">[1]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Accumulates char_count by adding len(word) each iteration</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">Correctly finds longest word by comparing lengths</span><span class="ms-pts">[2]</span></div><div class="ms-row"><span class="ms-check">✓</span><span class="ms-text">All three outputs correct</span><span class="ms-pts">[1]</span></div></div></div></div>
+</div>
+<script>
+function toggle(btn,id){var el=document.getElementById(id);el.classList.toggle('show');btn.textContent=el.classList.contains('show')?'▲ Hide Answer':'▼ Show Answer / Mark Scheme';}
+</script>
+</div></body></html>

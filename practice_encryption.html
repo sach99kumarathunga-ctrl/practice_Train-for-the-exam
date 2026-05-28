@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encryption — IGCSE CS Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050a0f;--surface:#0b1118;--card:#0e1520;--border:#1a2a3a;--border2:#1f3348;--text:#d4e8f5;--muted:#5a7a99;--mono:'JetBrains Mono',monospace;--sans:'DM Sans',sans-serif;--ac:#ff4466;--green:#00ff88;--amber:#ffb800;--cyan:#00d4ff;--code-bg:#060d14;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;padding-bottom:80px}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 28px;border-bottom:1px solid var(--border);background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100}
+.nav-back{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--cyan);text-decoration:none;text-transform:uppercase}
+.nav-tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1px}
+header{padding:44px 40px 32px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--surface) 0%,var(--bg) 100%);border-top:3px solid var(--ac);position:relative;overflow:hidden}
+header::after{content:'PRACTICE';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:80px;font-weight:700;opacity:0.03;color:#fff;pointer-events:none}
+.ey{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+header h1{font-family:var(--mono);font-size:clamp(20px,3.5vw,32px);font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px}
+header p{font-size:14px;color:var(--muted);max-width:600px;line-height:1.6;margin-bottom:16px}
+.hp{display:flex;gap:8px;flex-wrap:wrap}
+.hpill{font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:20px;}
+.ctr{max-width:900px;margin:0 auto;padding:0 24px}
+.ss{margin:48px 0 20px;display:flex;align-items:center;gap:16px}
+.ss h2{font-family:var(--mono);font-size:12px;letter-spacing:3px;text-transform:uppercase;white-space:nowrap;color:var(--ac)}
+.ss::after{content:'';flex:1;height:1px;background:var(--border)}
+.qc{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:22px;overflow:hidden;transition:border-color 0.2s}
+.qc:hover{border-color:var(--border2)}
+.qh{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.qn{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;white-space:nowrap;margin-top:2px;background:var(--ac);color:#000}
+.qtl{font-size:15px;font-weight:600;color:#fff;line-height:1.4;flex:1}
+.mk{margin-left:auto;font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:var(--cyan)}
+.qb{padding:20px 22px}
+.qb p{font-size:14px;color:var(--text);line-height:1.75;margin-bottom:10px}
+.qb ul,.qb ol{padding-left:22px;margin-bottom:12px}
+.qb li{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:4px}
+.qb strong{color:#fff;font-weight:600}
+.cb{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.7;margin:12px 0;overflow-x:auto;white-space:pre}
+.tt{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+.tt th{background:var(--surface);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:1px;padding:8px 12px;border:1px solid var(--border);text-align:left}
+.tt td{padding:7px 12px;border:1px solid var(--border);font-family:var(--mono);font-size:13px;color:var(--text)}
+.tt td.bl{background:rgba(0,212,255,0.04);border:1px dashed var(--border2);min-width:80px}
+.nt{background:rgba(255,184,0,0.06);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:12px 16px;margin:12px 0;font-size:13px;color:var(--text);line-height:1.6}
+.tb{display:inline-flex;align-items:center;gap:8px;margin-top:16px;margin-right:10px;padding:8px 16px;border-radius:6px;border:1px solid var(--green);background:transparent;color:var(--green);font-family:var(--mono);font-size:11px;cursor:pointer;transition:all 0.2s;text-transform:uppercase}
+.ab{display:none;margin-top:16px;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;animation:fi 0.3s ease}
+.ab.show{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.al{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-bottom:10px}
+.ac{font-family:var(--mono);font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto}
+.mr{display:flex;align-items:baseline;gap:10px;margin-bottom:7px;font-size:13px}
+.mc{color:var(--green);font-family:var(--mono);flex-shrink:0}
+.mt{color:var(--text);line-height:1.5}
+.mp{color:var(--muted);font-family:var(--mono);font-size:11px;flex-shrink:0;margin-left:auto}
+.ml{font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;padding-top:12px;border-top:1px solid var(--border)}
+.ck{color:#00ff88}.ky{color:#ff9a3c}.kw{color:#61afef}.ks{color:#98c379}.kn{color:#e06c75}.km{color:#d19a66}
+@media(max-width:680px){header{padding:32px 20px 24px}.ctr{padding:0 16px}}
+</style></head><body><div class="wrap">
+<nav><a class="nav-back" href="index.html">&#8592; IGCSE CS Hub</a><span class="nav-tag">PRACTICE QUESTIONS &mdash; EDEXCEL</span></nav>
+<header>
+  <div class="ey">Module 08 — Practice Questions</div>
+  <h1>Encryption — Practice Set</h1>
+  <p>Caesar cipher, symmetric encryption, asymmetric encryption, public/private keys, hashing, SSL/TLS — all at IGCSE Edexcel standard.</p>
+  <div class="hp"><span class="hpill" style="background:rgba(255,68,102,0.1);border:1px solid rgba(255,68,102,0.3);color:#ff4466;">Cryptography</span><span class="hpill" style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);color:#00d4ff;">Security</span><span class="hpill" style="background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.3);color:#ffb800;">10 Questions</span></div>
+</header>
+<div class="ctr"><div class="ss"><h2>Section A — Cipher & Theory</h2></div><div class="qc"><div class="qh"><div class="qn" style="background:#ff4466;color:#000;">Q01</div><div class="qtl">Caesar Cipher Encrypt & Decrypt</div><div class="mk">7 marks</div></div><div class="qb"><p>The Caesar cipher shifts each letter by a fixed number. A message is encrypted with a shift of <strong>4</strong>.</p>
+<p><strong>(a)</strong> Encrypt the plaintext: <code>COMPUTER</code> (shift 4, uppercase only). Show each letter's transformation. [4]</p>
+<p><strong>(b)</strong> The ciphertext <code>LIPPS</code> was encrypted with shift 4. Decrypt it. [2]</p>
+<p><strong>(c)</strong> State one weakness of the Caesar cipher. [1]</p><button class="tb" onclick="toggle(this,'e1')">&#9660; Show Answer / Mark Scheme</button><div class="ab" id="e1"><div class="al">Model Answer &amp; Mark Scheme</div><div class="ac" style="white-space:pre-wrap;">(a) Encrypting COMPUTER with shift 4:
+C(2)  → G(6)   = G
+O(14) → S(18)  = S
+M(12) → Q(16)  = Q
+P(15) → T(19)  = T
+U(20) → Y(24)  = Y
+T(19) → X(23)  = X
+E(4)  → I(8)   = I
+R(17) → V(21)  = V
+Ciphertext: GSQTYXIV
+
+(b) Decrypt LIPPS (shift 4 backwards = shift 22 forwards or subtract 4):
+L(11)→H(7), I(8)→E(4), P(15)→L(11), P→L, S(18)→O(14)
+Plaintext: HELLO
+
+(c) Only 25 possible shifts — easily broken by brute force / frequency analysis [1]</div><div class="ml">Mark Scheme</div><div class="mr"><span class="mc">✓</span><span class="mt">(a) Each letter correctly shifted by 4 (mod 26), GSQTYXIV</span><span class="mp">[4]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(b) HELLO — correct decryption by reversing shift</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(c) Limited keyspace (25 keys) / brute force easy / frequency analysis</span><span class="mp">[1]</span></div></div></div></div><div class="qc"><div class="qh"><div class="qn" style="background:#ff4466;color:#000;">Q02</div><div class="qtl">Symmetric vs Asymmetric Encryption</div><div class="mk">9 marks</div></div><div class="qb"><p><strong>(a)</strong> Explain the difference between <strong>symmetric</strong> and <strong>asymmetric</strong> encryption. [4]</p>
+<p><strong>(b)</strong> Describe how asymmetric encryption is used when a customer sends their credit card number to an online shop. Include the terms: <em>public key, private key, encrypt, decrypt</em>. [4]</p>
+<p><strong>(c)</strong> State one advantage of asymmetric encryption over symmetric encryption. [1]</p><button class="tb" onclick="toggle(this,'e2')">&#9660; Show Answer / Mark Scheme</button><div class="ab" id="e2"><div class="al">Model Answer &amp; Mark Scheme</div><div class="ac" style="white-space:pre-wrap;">(a) Symmetric encryption:
+• Uses the SAME key for both encryption and decryption [1]
+• Example: AES — sender and receiver must share the secret key securely [1]
+
+Asymmetric encryption:
+• Uses a KEY PAIR: a public key (shared with anyone) and a private key (kept secret) [1]
+• Data encrypted with the public key can ONLY be decrypted with the matching private key [1]
+
+(b) Process:
+1. The online shop publishes its PUBLIC KEY [1]
+2. The customer's browser encrypts the credit card number using the shop's public key [1]
+3. The encrypted data is sent over the internet [1]
+4. Only the shop can decrypt it using its PRIVATE KEY [1]
+
+(c) The key does not need to be shared privately first — the public key can be 
+distributed openly, solving the key distribution problem of symmetric encryption [1]</div><div class="ml">Mark Scheme</div><div class="mr"><span class="mc">✓</span><span class="mt">(a) Symmetric: same key for both encryption and decryption + example</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(a) Asymmetric: public/private key pair; public encrypts, private decrypts</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(b) 4 correct steps in order using all required terms</span><span class="mp">[4]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(c) Solves key distribution problem / no need to share private key</span><span class="mp">[1]</span></div></div></div></div><div class="ss"><h2>Section B — Hashing & SSL</h2></div><div class="qc"><div class="qh"><div class="qn" style="background:#ff4466;color:#000;">Q03</div><div class="qtl">Hashing & Password Security</div><div class="mk">9 marks</div></div><div class="qb"><p><strong>(a)</strong> Explain what a <strong>hash function</strong> does and give two properties of a good hash function. [3]</p>
+<p><strong>(b)</strong> A website stores passwords as hashes rather than plaintext. Explain why this is more secure. [2]</p>
+<p><strong>(c)</strong> Explain what a <strong>rainbow table attack</strong> is and how <strong>salting</strong> passwords prevents it. [4]</p><button class="tb" onclick="toggle(this,'e3')">&#9660; Show Answer / Mark Scheme</button><div class="ab" id="e3"><div class="al">Model Answer &amp; Mark Scheme</div><div class="ac" style="white-space:pre-wrap;">(a) A hash function converts input data into a fixed-length string (hash/digest).
+Properties (any 2):
+• Deterministic — same input always produces same hash [1]
+• One-way — cannot reverse the hash to get original input [1]
+• Collision resistant — different inputs should not produce the same hash [1]
+
+(b) If the database is breached, attackers see only hashes, not actual passwords [1].
+They cannot reverse a hash to recover the plaintext password [1].
+
+(c) Rainbow table attack:
+• A precomputed table of common passwords and their hash values [1]
+• Attacker looks up stolen hashes in the table to find matching passwords [1]
+
+How salting prevents it:
+• A unique random value (salt) is added to each password before hashing [1]
+• This means even identical passwords produce different hashes, making
+  precomputed rainbow tables useless against the salted database [1]</div><div class="ml">Mark Scheme</div><div class="mr"><span class="mc">✓</span><span class="mt">(a) Definition of hash function</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(a) Two correct properties</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(b) Hashes visible not plaintext; cannot reverse</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(c) Rainbow table: precomputed hash lookups</span><span class="mp">[2]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">(c) Salting: unique random addition; invalidates precomputed tables</span><span class="mp">[2]</span></div></div></div></div><div class="qc"><div class="qh"><div class="qn" style="background:#ff4466;color:#000;">Q04</div><div class="qtl">SSL/TLS Secure Connection</div><div class="mk">6 marks</div></div><div class="qb"><p>When a user visits a secure website (HTTPS), SSL/TLS encryption is used.</p>
+<p>Describe the process of establishing a secure SSL/TLS connection. Your answer should include: <em>certificate, public key, session key, symmetric encryption</em>. [6]</p><button class="tb" onclick="toggle(this,'e4')">&#9660; Show Answer / Mark Scheme</button><div class="ab" id="e4"><div class="al">Model Answer &amp; Mark Scheme</div><div class="ac" style="white-space:pre-wrap;">SSL/TLS Handshake Process:
+1. The browser connects to the website and requests a secure connection [1]
+2. The server sends its SSL CERTIFICATE which contains its PUBLIC KEY and is signed by a Certificate Authority (CA) [1]
+3. The browser verifies the certificate is valid and trusted [1]
+4. The browser generates a random SESSION KEY (symmetric key) [1]
+5. The browser encrypts the session key using the server's PUBLIC KEY and sends it [1]
+6. The server decrypts the session key using its PRIVATE KEY [1]
+7. Both browser and server now use the SESSION KEY for SYMMETRIC ENCRYPTION of all data in the session (faster than asymmetric) [bonus context]</div><div class="ml">Mark Scheme</div><div class="mr"><span class="mc">✓</span><span class="mt">Browser requests secure connection</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Server sends certificate containing public key</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Certificate verified by browser / Certificate Authority mentioned</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Session key generated by browser</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Session key encrypted with server's public key and sent</span><span class="mp">[1]</span></div><div class="mr"><span class="mc">✓</span><span class="mt">Server decrypts with private key; symmetric encryption used for session</span><span class="mp">[1]</span></div></div></div></div></div><script>function toggle(btn,id){var el=document.getElementById(id);el.classList.toggle("show");btn.textContent=el.classList.contains("show")?"▲ Hide Answer":"▼ Show Answer / Mark Scheme";}</script></div></body></html>
